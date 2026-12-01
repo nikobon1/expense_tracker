@@ -5,6 +5,7 @@ import { useRef } from "react";
 import CategoryManager from "@/features/expenses/components/CategoryManager";
 import type { AddCategoryResult, DeleteCategoryResult } from "@/features/expenses/hooks/useCategoryOptions";
 import type { ReceiptItem } from "@/features/expenses/types";
+import styles from "./ReceiptEditorModal.module.css";
 import type { ComparisonSummary, EditableReceipt, FormatCurrencyFn } from "./types";
 
 interface ReceiptEditorModalProps {
@@ -76,9 +77,9 @@ export default function ReceiptEditorModal({
   const priceColumnLabel = `Цена (${currencyCode})`;
 
   return (
-    <div className="receipt-editor-overlay" onClick={onClose}>
-      <div className="receipt-editor-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="receipt-editor-header">
+    <div className={styles.receiptEditorOverlay} onClick={onClose}>
+      <div className={styles.receiptEditorModal} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.receiptEditorHeader}>
           <h3>✏️ Редактирование чека{receipt ? ` #${receipt.id}` : ""}</h3>
           <button
             type="button"
@@ -91,7 +92,7 @@ export default function ReceiptEditorModal({
         </div>
 
         {isLoading && (
-          <div className="receipt-editor-loading">
+          <div className={styles.receiptEditorLoading}>
             <div className="spinner"></div>
             <span>Загружаем чек...</span>
           </div>
@@ -133,10 +134,10 @@ export default function ReceiptEditorModal({
                   onChange={(e) => onPurchaseDateChange(e.target.value)}
                 />
               </div>
-              <div className="receipt-editor-comment-field">
+              <div className={styles.receiptEditorCommentField}>
                 <label className="scan-field-label">💬 Комментарий к чеку</label>
                 <textarea
-                  className="scan-field-input receipt-editor-comment-input"
+                  className={`scan-field-input ${styles.receiptEditorCommentInput}`}
                   value={receipt.comment}
                   onChange={(e) => onCommentChange(e.target.value)}
                   placeholder="Например: покупка на неделю, скидка по карте, товары для дома"
@@ -146,8 +147,8 @@ export default function ReceiptEditorModal({
               </div>
             </div>
 
-            <div className="receipt-editor-compare">
-              <div className="receipt-editor-compare-head">
+            <div className={styles.receiptEditorCompare}>
+              <div className={styles.receiptEditorCompareHead}>
                 <h4>📸 Сверка с фото</h4>
                 <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
                   <input
@@ -175,20 +176,20 @@ export default function ReceiptEditorModal({
               </div>
 
               {comparisonImage && (
-                <div className="receipt-editor-image-wrap">
+                <div className={styles.receiptEditorImageWrap}>
                   <Image
                     src={comparisonImage}
                     alt="Фото чека для сравнения"
                     width={600}
                     height={900}
                     unoptimized
-                    className="receipt-editor-image"
+                    className={styles.receiptEditorImage}
                   />
                 </div>
               )}
 
               {comparisonSummary && (
-                <div className="receipt-editor-summary">
+                <div className={styles.receiptEditorSummary}>
                   {comparisonSummary.changes.length > 0 ? (
                     <ul>
                       {comparisonSummary.changes.map((change) => (
@@ -199,7 +200,7 @@ export default function ReceiptEditorModal({
                     <p>Расхождений не найдено. Данные совпадают с фото.</p>
                   )}
 
-                  <div className="receipt-editor-summary-totals">
+                  <div className={styles.receiptEditorSummaryTotals}>
                     <span>В дашборде: {formatCurrency(comparisonSummary.currentTotal)}</span>
                     <span>По фото: {formatCurrency(comparisonSummary.analyzedTotal)}</span>
                   </div>
@@ -211,9 +212,9 @@ export default function ReceiptEditorModal({
               )}
             </div>
 
-            <div className="receipt-editor-items-head">
+            <div className={styles.receiptEditorItemsHead}>
               <h4>🧾 Позиции</h4>
-              <div className="receipt-editor-head-actions">
+              <div className={styles.receiptEditorHeadActions}>
                 <CategoryManager
                   customCategories={customCategories}
                   onAddCategory={onAddCategory}
@@ -284,7 +285,7 @@ export default function ReceiptEditorModal({
               <span className="total-value">{formatCurrency(currentTotal)}</span>
             </div>
 
-            <div className="receipt-editor-actions">
+            <div className={styles.receiptEditorActions}>
               <button
                 type="button"
                 className="btn btn-secondary"

@@ -1,0 +1,152 @@
+.demoPage {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.demoHero {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 249, 252, 0.96));
+}
+
+.demoHeroAlert {
+  margin-bottom: 0;
+}
+
+.demoHeroCopy {
+  display: grid;
+  gap: 1rem;
+}
+
+.demoHeroKicker {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  color: var(--accent-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.demoHeroCopy h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.02;
+}
+
+.demoHeroCopy p {
+  margin: 0;
+  max-width: 56rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.demoHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.demoScenarioBlock {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.demoScenarioBlock h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.demoScenarioBlock p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--dashboard-mobile-inline-bg);
+}
+
+.demoScenarioTabs {
+  flex-wrap: wrap;
+}
+
+.segmentedBtn {
+  min-width: 2.45rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dashboard-mobile-muted);
+  font-size: 0.78rem;
+  padding: 0.38rem 0.7rem;
+  cursor: pointer;
+}
+
+.segmentedBtnActive {
+  background: var(--dashboard-mobile-chip-active-bg);
+  color: var(--dashboard-mobile-heading);
+}
+
+.demoQuickNotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.demoNoteCard {
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--border-color);
+  border-radius: 1.2rem;
+  background: var(--bg-card);
+}
+
+.demoNoteCard strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.demoNoteCard p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+:global(:root[data-theme='dark']) .demoHero {
+  border-color: #2d3040;
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.28), transparent 30%),
+    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
+}
+
+:global(:root[data-theme='dark']) .demoScenarioBlock {
+  border-color: #2d3040;
+  background: rgba(19, 21, 31, 0.88);
+}
+
+:global(:root[data-theme='dark']) .demoNoteCard {
+  border-color: #2d3040;
+  background: #141722;
+}
+
+@media (max-width: 1024px) {
+  .demoQuickNotes {
+    grid-template-columns: 1fr;
+  }
+
+  .demoHero {
+    padding: 1rem;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import type { PriceChangeAlert } from "@/features/expenses/types";
+import styles from "./PriceChangeAlertsCard.module.css";
 import type { FormatCurrencyFn } from "./types";
 
 interface PriceChangeAlertsCardProps {
@@ -15,25 +16,28 @@ export default function PriceChangeAlertsCard({
   if (priceChangeAlerts.length === 0) return null;
 
   return (
-    <section className="price-alerts-card price-alerts-card-mobile" aria-label="Уведомления об изменении цен">
-      <div className="price-alerts-head">
+    <section className={styles.priceAlertsCard} aria-label="Уведомления об изменении цен">
+      <div className={styles.priceAlertsHead}>
         <div>
-          <span className="price-alerts-kicker">Изменения цен</span>
+          <span className={styles.priceAlertsKicker}>Изменения цен</span>
           <h3>Регулярные покупки</h3>
         </div>
         <span>{priceChangeAlerts.length}</span>
       </div>
 
-      <div className="price-alerts-list">
+      <div className={styles.priceAlertsList}>
         {priceChangeAlerts.map((alert) => {
           const isUp = alert.direction === "up";
           return (
-            <article key={alert.key} className={`price-alert-item ${isUp ? "up" : "down"}`}>
+            <article
+              key={alert.key}
+              className={`${styles.priceAlertItem} ${isUp ? styles.priceAlertItemUp : styles.priceAlertItemDown}`}
+            >
               <div>
                 <strong>{alert.itemName}</strong>
                 <span>{alert.store} · {alert.category} · {alert.purchaseCount} покупки</span>
               </div>
-              <div className="price-alert-values">
+              <div className={styles.priceAlertValues}>
                 <strong>
                   {isUp ? "↑" : "↓"} {formatCurrency(Math.abs(alert.absoluteChange))}
                 </strong>

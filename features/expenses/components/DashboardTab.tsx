@@ -11,6 +11,7 @@ import DashboardSummary from "@/features/expenses/components/dashboard/Dashboard
 import ExpenseLedgerSection from "@/features/expenses/components/dashboard/ExpenseLedgerSection";
 import PriceChangeAlertsCard from "@/features/expenses/components/dashboard/PriceChangeAlertsCard";
 import ReceiptEditorModal from "@/features/expenses/components/dashboard/ReceiptEditorModal";
+import styles from "@/features/expenses/components/dashboard/Dashboard.module.css";
 import { downloadExpensesExcel } from "@/features/expenses/components/dashboard/dashboard-helpers";
 import type { DashboardTabProps } from "@/features/expenses/components/dashboard/types";
 import { useDashboardAnalytics } from "@/features/expenses/hooks/useDashboardAnalytics";
@@ -90,8 +91,8 @@ export default function DashboardTab({
   };
 
   return (
-    <div className="dashboard-surface dashboard-mobile-shell">
-      <div className="dashboard-mobile-frame">
+    <div className={`${styles.dashboardSurface} ${styles.dashboardMobileShell}`}>
+      <div className={styles.dashboardMobileFrame}>
         <DashboardHeader
           dashboardMonthLabel={analytics.dashboardMonthLabel}
           onOpenScan={onOpenScan}
@@ -160,7 +161,7 @@ export default function DashboardTab({
 
         {expenses.length > 0 ? (
           <>
-            <section className="dashboard-mobile-panels">
+            <section className={styles.dashboardMobilePanels}>
               <CategoryBreakdownPanel
                 showFoodBackButton={analytics.showFoodBackButton}
                 foodBackButtonLabel={analytics.foodBackButtonLabel}
@@ -225,8 +226,8 @@ export default function DashboardTab({
             />
           </>
         ) : (
-          <section className="dashboard-mobile-empty">
-            <div className="dashboard-mobile-empty-icon">0</div>
+          <section className={styles.dashboardMobileEmpty}>
+            <div className={styles.dashboardMobileEmptyIcon}>0</div>
             <h3>Пока нет расходов</h3>
             <p>Добавьте первый чек через сканирование, и этот экран начнет заполняться автоматически.</p>
           </section>
@@ -234,13 +235,13 @@ export default function DashboardTab({
       </div>
 
       {onOpenScan ? (
-        <button type="button" className="dashboard-mobile-scan-fab" onClick={onOpenScan}>
+        <button type="button" className={styles.dashboardMobileScanFab} onClick={onOpenScan}>
           Добавить чек
         </button>
       ) : null}
 
-      <nav className="dashboard-mobile-nav" aria-label="Навигация dashboard">
-        <button type="button" className="active">
+      <nav className={styles.dashboardMobileNav} aria-label="Навигация dashboard">
+        <button type="button" className={styles.dashboardMobileNavActive}>
           Дашборд
         </button>
         {onOpenScan ? (

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { CategoryPoint } from "@/features/expenses/utils";
+import styles from "./Dashboard.module.css";
 import { buildClippedBarPath, formatDashboardDate, getReceiptSegmentColor } from "./dashboard-helpers";
 import type { DailyChartPoint, FormatCurrencyFn } from "./types";
 
@@ -216,10 +217,10 @@ export default function DailyActivityPanel({
   };
 
   return (
-    <article className="dashboard-mobile-panel">
-      <div className="dashboard-mobile-panel-head">
+    <article className={styles.dashboardMobilePanel}>
+      <div className={styles.dashboardMobilePanelHead}>
         <div>
-          <span className="dashboard-mobile-panel-kicker">Активность</span>
+          <span className={styles.dashboardMobilePanelKicker}>Активность</span>
           <h3>Динамика по дням</h3>
         </div>
       </div>
@@ -263,7 +264,7 @@ export default function DailyActivityPanel({
             </BarChart>
           </ResponsiveContainer>
 
-          <div className="dashboard-mobile-activity-meta">
+          <div className={styles.dashboardMobileActivityMeta}>
             <div>
               <span>Пиковый день</span>
               <strong>{strongestDayDateLabel}</strong>
@@ -275,7 +276,7 @@ export default function DailyActivityPanel({
           </div>
         </>
       ) : (
-        <div className="dashboard-mobile-empty-card">За выбранный период активность пока не появилась.</div>
+        <div className={styles.dashboardMobileEmptyCard}>За выбранный период активность пока не появилась.</div>
       )}
     </article>
   );

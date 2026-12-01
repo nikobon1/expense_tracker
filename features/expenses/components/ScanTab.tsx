@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, type DragEvent, type RefObject } from "react";
 import CategoryManager from "@/features/expenses/components/CategoryManager";
@@ -11,6 +11,7 @@ import type {
   ReceiptItem,
   RecurringExpensePlan,
 } from "@/features/expenses/types";
+import styles from "./ScanTab.module.css";
 
 interface ScanTabProps {
   uploadedImage: string | null;
@@ -156,10 +157,10 @@ export default function ScanTab({
   }
 
   return (
-    <div className="scan-empty-state">
-      <div className="card scan-empty-hero">
-        <div className="scan-empty-hero-copy">
-          <div className="scan-empty-kicker">Первые шаги</div>
+    <div className={styles.scanEmptyState}>
+      <div className={`card ${styles.scanEmptyHero}`}>
+        <div className={styles.scanEmptyHeroCopy}>
+          <div className={styles.scanEmptyKicker}>Первые шаги</div>
           <h3>Добавьте первый чек за пару действий</h3>
           <p>
             Загрузите фото или введите сумму вручную. После сохранения данные сразу попадут в ваш дашборд и
@@ -167,22 +168,22 @@ export default function ScanTab({
           </p>
         </div>
 
-        <div className="scan-empty-steps">
-          <div className="scan-empty-step">
+        <div className={styles.scanEmptySteps}>
+          <div className={styles.scanEmptyStep}>
             <strong>1</strong>
             <span>Загрузите фото или откройте быстрый ввод.</span>
           </div>
-          <div className="scan-empty-step">
+          <div className={styles.scanEmptyStep}>
             <strong>2</strong>
             <span>Проверьте магазин, дату, позиции и категории.</span>
           </div>
-          <div className="scan-empty-step">
+          <div className={styles.scanEmptyStep}>
             <strong>3</strong>
             <span>Сохраните чек и посмотрите аналитику в дашборде.</span>
           </div>
         </div>
 
-        <div className="scan-empty-actions">
+        <div className={styles.scanEmptyActions}>
           <button type="button" className="btn btn-primary" onClick={handleUploadClick}>
             Загрузить фото
           </button>
@@ -192,16 +193,16 @@ export default function ScanTab({
         </div>
       </div>
 
-      <div className="scan-empty-panels">
-        <div className="card scan-panel-card scan-panel-card--upload">
+      <div className={styles.scanEmptyPanels}>
+        <div className={`card ${styles.scanPanelCard} ${styles.scanPanelCardUpload}`}>
           <h3>Загрузите фото чека</h3>
           <div
-            className="upload-area"
+            className={styles.uploadArea}
             onDrop={onDrop}
             onDragOver={(e) => e.preventDefault()}
             onClick={handleUploadClick}
           >
-            <div className="upload-icon">Загрузить</div>
+            <div className={styles.uploadIcon}>Загрузить</div>
             <p>Перетащите изображение сюда или нажмите для выбора файла</p>
             <span>Поддерживаются JPG и PNG</span>
             <input
@@ -214,12 +215,12 @@ export default function ScanTab({
           </div>
         </div>
 
-        <div className="card scan-panel-card scan-panel-card--manual" ref={manualSectionRef}>
-          <div className="scan-panel-card-main">
+        <div className={`card ${styles.scanPanelCard} ${styles.scanPanelCardManual}`} ref={manualSectionRef}>
+          <div className={styles.scanPanelCardMain}>
             <h3>Быстрое добавление</h3>
             <p className="scan-field-hint">Сохраните общую сумму, если фото чека нет.</p>
 
-            <div className="scan-form-grid scan-manual-grid">
+            <div className={`scan-form-grid ${styles.scanManualGrid}`}>
               <div>
                 <label className="scan-field-label">Магазин</label>
                 <input
@@ -244,7 +245,7 @@ export default function ScanTab({
                 />
               </div>
 
-              <div className="scan-manual-total-field">
+              <div className={styles.scanManualTotalField}>
                 <label className="scan-field-label">{`Общая сумма (${currencyCode})`}</label>
                 <input
                   type="text"
@@ -271,8 +272,8 @@ export default function ScanTab({
             )}
           </button>
 
-          <div className="scan-panel-card-footer">
-            <div className="category-manager-panel">
+          <div className={styles.scanPanelCardFooter}>
+            <div className={styles.categoryManagerPanel}>
               <h4>Категории</h4>
               <CategoryManager
                 customCategories={customCategories}

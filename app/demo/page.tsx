@@ -13,6 +13,7 @@ import type {
   AddCategoryResult,
   DeleteCategoryResult,
 } from "@/features/expenses/hooks/useCategoryOptions";
+import styles from "./DemoPage.module.css";
 
 const DEMO_READ_ONLY_NOTICE =
   "Это демо-версия продукта. В ней можно изучить интерфейс и аналитику, но нельзя редактировать данные.";
@@ -81,16 +82,16 @@ export default function DemoPage() {
   }, [demoData.stores, selectedStore]);
 
   return (
-    <div className="app-container demo-page">
+    <div className={`app-container ${styles.demoPage}`}>
       <main className="main-full">
-        <section className="demo-hero">
-          <div className="alert warning demo-hero-alert">
+        <section className={styles.demoHero}>
+          <div className={`alert warning ${styles.demoHeroAlert}`}>
             <strong>Демо-режим.</strong> Показывает мок-данные и не требует входа.
           </div>
 
-          <div className="demo-hero-copy">
+          <div className={styles.demoHeroCopy}>
             <div>
-              <span className="demo-hero-kicker">Public Demo</span>
+              <span className={styles.demoHeroKicker}>Public Demo</span>
               <h1>Покажите продукт без онбординга, логина и пустого экрана</h1>
               <p>
                 Это живая демо-версия dashboard на реалистичных данных. Пользователь может
@@ -99,7 +100,7 @@ export default function DemoPage() {
               </p>
             </div>
 
-            <div className="demo-hero-actions">
+            <div className={styles.demoHeroActions}>
               <Link href="/login" className="btn btn-primary">
                 Войти в полную версию
               </Link>
@@ -109,18 +110,18 @@ export default function DemoPage() {
             </div>
           </div>
 
-          <div className="demo-scenario-block">
+          <div className={styles.demoScenarioBlock}>
             <div>
               <h2>Сценарии</h2>
               <p>{activeScenario.description}</p>
             </div>
 
-            <div className="dashboard-mobile-segmented demo-scenario-tabs" aria-label="Сценарии демо">
+            <div className={`${styles.segmented} ${styles.demoScenarioTabs}`} aria-label="Сценарии демо">
               {DEMO_SCENARIOS.map((item) => (
                 <button
                   key={item.key}
                   type="button"
-                  className={`dashboard-mobile-segmented-btn ${scenario === item.key ? "active" : ""}`}
+                  className={`${styles.segmentedBtn} ${scenario === item.key ? styles.segmentedBtnActive : ""}`}
                   onClick={() => setScenario(item.key)}
                   aria-pressed={scenario === item.key}
                 >
@@ -131,16 +132,16 @@ export default function DemoPage() {
           </div>
         </section>
 
-        <section className="demo-quick-notes">
-          <article className="demo-note-card">
+        <section className={styles.demoQuickNotes}>
+          <article className={styles.demoNoteCard}>
             <strong>Что можно проверить</strong>
             <p>Динамику расходов, структуру категорий, детализацию чеков и сравнение магазинов.</p>
           </article>
-          <article className="demo-note-card">
+          <article className={styles.demoNoteCard}>
             <strong>Что отключено</strong>
             <p>Сканирование, редактирование, сохранение и удаление чеков в этом режиме недоступны.</p>
           </article>
-          <article className="demo-note-card">
+          <article className={styles.demoNoteCard}>
             <strong>Лучший сценарий</strong>
             <p>В режиме Store Comparison сравните Pingo Doce vs Continente на сценарии Smart Shopper.</p>
           </article>

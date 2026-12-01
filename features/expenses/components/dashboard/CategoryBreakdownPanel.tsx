@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { CHART_COLORS } from "@/features/expenses/constants";
 import type { CategoryPoint } from "@/features/expenses/utils";
+import styles from "./Dashboard.module.css";
 import type { CategoryBreadcrumbItem, CategoryListItem, FormatCurrencyFn } from "./types";
 
 interface CategoryBreakdownPanelProps {
@@ -54,36 +55,39 @@ export default function CategoryBreakdownPanel({
   formatCurrency,
 }: CategoryBreakdownPanelProps) {
   return (
-    <article className="dashboard-mobile-panel">
-      <div className="dashboard-mobile-panel-head">
-        <div className="dashboard-mobile-panel-head-main">
-          <span className="dashboard-mobile-panel-kicker">Категории</span>
+    <article className={styles.dashboardMobilePanel}>
+      <div className={styles.dashboardMobilePanelHead}>
+        <div className={styles.dashboardMobilePanelHeadMain}>
+          <span className={styles.dashboardMobilePanelKicker}>Категории</span>
           <h3>Структура трат</h3>
         </div>
-        <div className="dashboard-mobile-panel-actions">
+        <div className={styles.dashboardMobilePanelActions}>
           {showFoodBackButton ? (
-            <button type="button" className="dashboard-drilldown-btn" onClick={onFoodBackClick}>
+            <button type="button" className={styles.dashboardDrilldownBtn} onClick={onFoodBackClick}>
               {foodBackButtonLabel}
             </button>
           ) : null}
           {categoryListItems.length > 4 && (
-            <button type="button" className="dashboard-mobile-link-btn" onClick={onToggleShowAllCategories}>
+            <button type="button" className={styles.dashboardMobileLinkBtn} onClick={onToggleShowAllCategories}>
               {showAllCategories ? "Свернуть" : "Показать все"}
             </button>
           )}
         </div>
       </div>
 
-      <nav className="category-breadcrumb category-breadcrumb-mobile" aria-label="Навигация по категориям">
+      <nav
+        className={`${styles.categoryBreadcrumb} ${styles.categoryBreadcrumbMobile}`}
+        aria-label="Навигация по категориям"
+      >
         {breadcrumbItems.map((item, index) => (
           <Fragment key={item.key}>
-            {index > 0 ? <span className="category-breadcrumb-separator">/</span> : null}
+            {index > 0 ? <span className={styles.categoryBreadcrumbSeparator}>/</span> : null}
             {item.onClick ? (
-              <button type="button" className="category-breadcrumb-item" onClick={item.onClick}>
+              <button type="button" className={styles.categoryBreadcrumbItem} onClick={item.onClick}>
                 {item.label}
               </button>
             ) : (
-              <span className="category-breadcrumb-current" aria-current="page">
+              <span className={styles.categoryBreadcrumbCurrent} aria-current="page">
                 {item.label}
               </span>
             )}
@@ -92,11 +96,13 @@ export default function CategoryBreakdownPanel({
       </nav>
 
       {categoryFilter === "all" && categoryFilterOptions.length > 0 ? (
-        <div className="dashboard-category-exclude-box">
+        <div className={styles.dashboardCategoryExcludeBox}>
           <button
             type="button"
-            className={`dashboard-category-exclude-toggle ${
-              isCategoryExcludeOpen || excludedCategories.length > 0 ? "active" : ""
+            className={`${styles.dashboardCategoryExcludeToggle} ${
+              isCategoryExcludeOpen || excludedCategories.length > 0
+                ? styles.dashboardCategoryExcludeToggleActive
+                : ""
             }`}
             onClick={onToggleCategoryExcludeOpen}
             aria-expanded={isCategoryExcludeOpen}
@@ -105,14 +111,16 @@ export default function CategoryBreakdownPanel({
           </button>
           {(isCategoryExcludeOpen || excludedCategories.length > 0) && (
             <>
-              <div className="dashboard-category-exclude-chips">
+              <div className={styles.dashboardCategoryExcludeChips}>
                 {categoryFilterOptions.map((category) => {
                   const isExcluded = excludedCategories.includes(category);
                   return (
                     <button
                       key={`mobile-exclude-category-${category}`}
                       type="button"
-                      className={`dashboard-category-exclude-chip ${isExcluded ? "active" : ""}`}
+                      className={`${styles.dashboardCategoryExcludeChip} ${
+                        isExcluded ? styles.dashboardCategoryExcludeChipActive : ""
+                      }`}
                       onClick={() => onToggleExcludedCategory(category)}
                       aria-pressed={isExcluded}
                     >
@@ -124,7 +132,7 @@ export default function CategoryBreakdownPanel({
               {excludedCategories.length > 0 ? (
                 <button
                   type="button"
-                  className="dashboard-category-exclude-clear"
+                  className={styles.dashboardCategoryExcludeClear}
                   onClick={onClearExcludedCategories}
                 >
                   Сбросить исключения
@@ -137,7 +145,7 @@ export default function CategoryBreakdownPanel({
 
       {categoryChartData.length > 0 ? (
         <>
-          <div className="dashboard-mobile-donut-wrap">
+          <div className={styles.dashboardMobileDonutWrap}>
             <ResponsiveContainer width="100%" height={220}>
               <PieChart>
                 <Pie
@@ -163,13 +171,17 @@ export default function CategoryBreakdownPanel({
                 <Tooltip formatter={(value) => formatCurrency(Number(value))} />
               </PieChart>
             </ResponsiveContainer>
-            <div className="dashboard-mobile-donut-center">
+            <div className={styles.dashboardMobileDonutCenter}>
               <span>{activeCategoryLabel}</span>
               <strong>{formatCurrency(filteredCategoryTotal, 0)}</strong>
             </div>
           </div>
 
-          <div className={`dashboard-mobile-category-list ${showAllCategories ? "is-scrollable" : ""}`}>
+          <div
+            className={`${styles.dashboardMobileCategoryList} ${
+              showAllCategories ? styles.dashboardMobileCategoryListScrollable : ""
+            }`}
+          >
             {visibleCategoryItems.map((entry, index) => {
               const isActiveCategory = activeCategoryChartValue === entry.name;
 
@@ -177,11 +189,13 @@ export default function CategoryBreakdownPanel({
                 <button
                   key={`mobile-top-${entry.name}`}
                   type="button"
-                  className={`dashboard-mobile-category-btn ${isActiveCategory ? "active" : ""}`}
+                  className={`${styles.dashboardMobileCategoryBtn} ${
+                    isActiveCategory ? styles.dashboardMobileCategoryBtnActive : ""
+                  }`}
                   onClick={() => onToggleCategoryFilter(entry.name)}
                 >
                   <span
-                    className="dashboard-mobile-category-dot"
+                    className={styles.dashboardMobileCategoryDot}
                     style={{ background: CHART_COLORS[index % CHART_COLORS.length] }}
                   />
                   <div>
@@ -195,7 +209,7 @@ export default function CategoryBreakdownPanel({
           </div>
         </>
       ) : (
-        <div className="dashboard-mobile-empty-card">
+        <div className={styles.dashboardMobileEmptyCard}>
           {excludedCategories.length > 0 && categoryFilter === "all"
             ? "Нет расходов после исключения выбранных категорий."
             : "Нет расходов по выбранной категории."}

@@ -9,6 +9,8 @@ import type {
 } from "@/features/expenses/types";
 import { getExpenses } from "@/lib/api";
 import { formatCurrencyAmount } from "@/lib/currency";
+import scanStyles from "../ScanTab.module.css";
+import styles from "./RecurringExpensesCard.module.css";
 
 interface RecurringExpensesCardProps {
   currencyCode: string;
@@ -251,14 +253,14 @@ export default function RecurringExpensesCard({
   };
 
   return (
-    <div className="card scan-panel-card scan-panel-card--recurring">
-      <div className="scan-panel-card-main">
+    <div className={`card ${scanStyles.scanPanelCard} ${scanStyles.scanPanelCardRecurring}`}>
+      <div className={scanStyles.scanPanelCardMain}>
         <h3>Автосписания</h3>
         <p className="scan-field-hint">
           Для подписок и других регулярных расходов. Они будут автоматически попадать в аналитику.
         </p>
 
-        <div className="scan-form-grid recurring-form-grid">
+        <div className={`scan-form-grid ${styles.recurringFormGrid}`}>
           <div>
             <label className="scan-field-label">Название</label>
             <input
@@ -329,7 +331,7 @@ export default function RecurringExpensesCard({
                 </option>
               ))}
             </select>
-            <p className="scan-field-hint scan-field-hint--ghost" aria-hidden="true">
+            <p className={`scan-field-hint ${scanStyles.scanFieldHintGhost}`} aria-hidden="true">
               placeholder
             </p>
           </div>
@@ -347,17 +349,27 @@ export default function RecurringExpensesCard({
         )}
       </button>
 
-      <div className="scan-panel-card-footer">
-        {feedback ? <p className={`recurring-feedback ${feedback.type}`}>{feedback.message}</p> : null}
+      <div className={scanStyles.scanPanelCardFooter}>
+        {feedback ? (
+          <p
+            className={`${styles.recurringFeedback} ${
+              feedback.type === "error"
+                ? styles.recurringFeedbackError
+                : styles.recurringFeedbackSuccess
+            }`}
+          >
+            {feedback.message}
+          </p>
+        ) : null}
 
-        <div className="recurring-plans">
-          <div className="recurring-plans-head">
-            <div className="recurring-plans-head-copy">
+        <div className={styles.recurringPlans}>
+          <div className={styles.recurringPlansHead}>
+            <div className={styles.recurringPlansHeadCopy}>
               <h4>{`Активные списания: ${recurringPlans.length}`}</h4>
             </div>
             <button
               type="button"
-              className="btn btn-secondary recurring-preview-toggle"
+              className={`btn btn-secondary ${styles.recurringPreviewToggle}`}
               onClick={toggleFutureRecurring}
             >
               {showFutureRecurring ? "Скрыть будущие списания" : "Показать будущие списания"}
@@ -365,13 +377,13 @@ export default function RecurringExpensesCard({
           </div>
 
           {isRecurringLoading ? (
-            <p className="recurring-empty">{"Загрузка..."}</p>
+            <p className={styles.recurringEmpty}>{"Загрузка..."}</p>
           ) : recurringPlans.length === 0 ? (
-            <div className="recurring-plan-list recurring-plan-list--empty"></div>
+            <div className={`${styles.recurringPlanList} ${styles.recurringPlanListEmpty}`}></div>
           ) : (
-            <div className="recurring-plan-list">
+            <div className={styles.recurringPlanList}>
               {recurringPlans.map((plan) => (
-                <div key={plan.id} className="recurring-plan-card">
+                <div key={plan.id} className={styles.recurringPlanCard}>
                   <div>
                     <strong>{plan.title}</strong>
                     <span>{plan.store_name}</span>
@@ -386,7 +398,7 @@ export default function RecurringExpensesCard({
                   </div>
                   <button
                     type="button"
-                    className="category-manager-delete"
+                    className={styles.deleteBtn}
                     onClick={() => void handleRecurringDelete(plan.id)}
                     disabled={deletingRecurringId === plan.id}
                   >
@@ -398,22 +410,22 @@ export default function RecurringExpensesCard({
           )}
 
           {showFutureRecurring ? (
-            <div className="recurring-future">
-              <div className="recurring-future-head">
+            <div className={styles.recurringFuture}>
+              <div className={styles.recurringFutureHead}>
                 <h4>{"Будущие списания в текущем месяце"}</h4>
                 <span>{futureRecurringExpenses.length}</span>
               </div>
 
               {isFutureRecurringLoading ? (
-                <p className="recurring-empty">{"Загрузка..."}</p>
+                <p className={styles.recurringEmpty}>{"Загрузка..."}</p>
               ) : futureRecurringError ? (
-                <p className="recurring-empty">{futureRecurringError}</p>
+                <p className={styles.recurringEmpty}>{futureRecurringError}</p>
               ) : futureRecurringExpenses.length === 0 ? (
-                <p className="recurring-empty">{"Пока нет будущих списаний на этот месяц."}</p>
+                <p className={styles.recurringEmpty}>{"Пока нет будущих списаний на этот месяц."}</p>
               ) : (
-                <div className="recurring-future-list">
+                <div className={styles.recurringFutureList}>
                   {futureRecurringExpenses.map((expense) => (
-                    <div key={expense.id} className="recurring-future-card">
+                    <div key={expense.id} className={styles.recurringFutureCard}>
                       <div>
                         <strong>{expense.item}</strong>
                         <span>{expense.store}</span>

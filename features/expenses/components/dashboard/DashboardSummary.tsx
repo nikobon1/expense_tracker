@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./Dashboard.module.css";
 import type { FormatCurrencyFn } from "./types";
 
 interface DashboardSummaryProps {
@@ -54,9 +55,9 @@ export default function DashboardSummary({
   formatCurrency,
 }: DashboardSummaryProps) {
   return (
-    <section className="dashboard-mobile-summary">
-      <div className="dashboard-mobile-summary-main">
-        <div className="dashboard-mobile-summary-head">
+    <section className={styles.dashboardMobileSummary}>
+      <div className={styles.dashboardMobileSummaryMain}>
+        <div className={styles.dashboardMobileSummaryHead}>
           <span>Общие расходы</span>
           <strong>{formatCurrency(expensesTotal)}</strong>
           <p>
@@ -64,16 +65,16 @@ export default function DashboardSummary({
           </p>
         </div>
 
-        <div className="dashboard-mobile-summary-pills">
-          <div className="dashboard-mobile-summary-pill">
+        <div className={styles.dashboardMobileSummaryPills}>
+          <div className={styles.dashboardMobileSummaryPill}>
             <span>Чеки</span>
             <strong>{transactionCount}</strong>
           </div>
-          <div className="dashboard-mobile-summary-pill">
+          <div className={styles.dashboardMobileSummaryPill}>
             <span>Средний чек</span>
             <strong>{formatCurrency(averageTransactionValue)}</strong>
           </div>
-          <div className="dashboard-mobile-summary-pill">
+          <div className={styles.dashboardMobileSummaryPill}>
             <span>Активных дней</span>
             <strong>{activeDays}</strong>
           </div>
@@ -88,31 +89,37 @@ export default function DashboardSummary({
           ) : null}
         </div>
 
-        <div className="dashboard-mobile-summary-compare" aria-hidden="true">
-          <div className="dashboard-mobile-summary-row">
+        <div className={styles.dashboardMobileSummaryCompare} aria-hidden="true">
+          <div className={styles.dashboardMobileSummaryRow}>
             <span>Текущий</span>
-            <div className="dashboard-mobile-summary-track">
-              <div className="dashboard-mobile-summary-fill current" style={{ width: `${currentPeriodLineWidth}%` }} />
+            <div className={styles.dashboardMobileSummaryTrack}>
+              <div
+                className={`${styles.dashboardMobileSummaryFill} ${styles.dashboardMobileSummaryFillCurrent}`}
+                style={{ width: `${currentPeriodLineWidth}%` }}
+              />
             </div>
             <strong>{formatCurrency(expensesTotal)}</strong>
           </div>
-          <div className="dashboard-mobile-summary-row">
+          <div className={styles.dashboardMobileSummaryRow}>
             <span>Прошлый</span>
-            <div className="dashboard-mobile-summary-track">
-              <div className="dashboard-mobile-summary-fill previous" style={{ width: `${previousPeriodLineWidth}%` }} />
+            <div className={styles.dashboardMobileSummaryTrack}>
+              <div
+                className={`${styles.dashboardMobileSummaryFill} ${styles.dashboardMobileSummaryFillPrevious}`}
+                style={{ width: `${previousPeriodLineWidth}%` }}
+              />
             </div>
             <strong>{formatCurrency(prevMonthTotal)}</strong>
           </div>
         </div>
       </div>
 
-      <div className="dashboard-mobile-summary-side">
-        <div className="dashboard-mobile-summary-foot">
-          <div className="dashboard-mobile-summary-foot-item">
+      <div className={styles.dashboardMobileSummarySide}>
+        <div className={styles.dashboardMobileSummaryFoot}>
+          <div className={styles.dashboardMobileSummaryFootItem}>
             <span>Изменение к прошлому периоду</span>
             <strong>{deltaLabel}</strong>
           </div>
-          <div className="dashboard-mobile-summary-foot-item">
+          <div className={styles.dashboardMobileSummaryFootItem}>
             <span>Пиковый день</span>
             {hasStrongestDay ? (
               <>
@@ -125,13 +132,13 @@ export default function DashboardSummary({
           </div>
         </div>
 
-        <div className="dashboard-mobile-summary-actions">
-          <button type="button" className="dashboard-mobile-action-btn" onClick={onRefresh} disabled={isLoading}>
+        <div className={styles.dashboardMobileSummaryActions}>
+          <button type="button" className={styles.dashboardMobileActionBtn} onClick={onRefresh} disabled={isLoading}>
             {isLoading ? "Обновляем..." : "Обновить"}
           </button>
           <button
             type="button"
-            className="dashboard-mobile-action-btn ghost"
+            className={`${styles.dashboardMobileActionBtn} ${styles.dashboardMobileActionBtnGhost}`}
             onClick={onExportExcel}
             disabled={isReadOnly || isLoading || !hasExpenses}
           >

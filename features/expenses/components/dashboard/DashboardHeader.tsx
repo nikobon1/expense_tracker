@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { AnalyzeUsage } from "@/lib/account-api";
+import styles from "./Dashboard.module.css";
 import { formatSeconds } from "./dashboard-helpers";
 
 interface DashboardHeaderProps {
@@ -26,12 +27,12 @@ export default function DashboardHeader({
       : "Unavailable";
 
   const analyzeUsageBadgeClass = isAnalyzeUsageLoading
-    ? "neutral"
+    ? styles.dashboardUsageBannerBadgeNeutral
     : analyzeUsage
       ? analyzeUsage.canAnalyzeNow
-        ? "ok"
-        : "warn"
-      : "neutral";
+        ? styles.dashboardUsageBannerBadgeOk
+        : styles.dashboardUsageBannerBadgeWarn
+      : styles.dashboardUsageBannerBadgeNeutral;
 
   const analyzeUsageText = analyzeUsage
     ? analyzeUsage.canAnalyzeNow
@@ -41,30 +42,30 @@ export default function DashboardHeader({
 
   return (
     <>
-      <header className="dashboard-mobile-topbar">
+      <header className={styles.dashboardMobileTopbar}>
         <div>
-          <div className="dashboard-mobile-kicker">{dashboardMonthLabel}</div>
+          <div className={styles.dashboardMobileKicker}>{dashboardMonthLabel}</div>
           <h2>Трекер Расходов</h2>
         </div>
-        <div className="dashboard-mobile-topbar-actions">
+        <div className={styles.dashboardMobileTopbarActions}>
           {onOpenScan ? (
-            <button type="button" className="dashboard-desktop-top-action" onClick={onOpenScan}>
+            <button type="button" className={styles.dashboardDesktopTopAction} onClick={onOpenScan}>
               Добавить чек
             </button>
           ) : null}
-          <Link href="/account" className="dashboard-desktop-top-action">
+          <Link href="/account" className={styles.dashboardDesktopTopAction}>
             Account
           </Link>
-          <div className="dashboard-mobile-avatar" aria-hidden="true">
+          <div className={styles.dashboardMobileAvatar} aria-hidden="true">
             ТР
           </div>
         </div>
       </header>
 
-      <div className="dashboard-usage-banner">
-        <div className="dashboard-usage-banner-copy">
-          <div className="dashboard-usage-banner-kicker">Analyze quota</div>
-          <div className="dashboard-usage-banner-main">
+      <div className={styles.dashboardUsageBanner}>
+        <div className={styles.dashboardUsageBannerCopy}>
+          <div className={styles.dashboardUsageBannerKicker}>Analyze quota</div>
+          <div className={styles.dashboardUsageBannerMain}>
             <strong>{analyzeUsageText}</strong>
             <span>
               Cooldown {analyzeUsage ? formatSeconds(analyzeUsage.cooldownSeconds) : "—"}
@@ -74,7 +75,7 @@ export default function DashboardHeader({
             </span>
           </div>
         </div>
-        <div className={`dashboard-usage-banner-badge ${analyzeUsageBadgeClass}`}>
+        <div className={`${styles.dashboardUsageBannerBadge} ${analyzeUsageBadgeClass}`}>
           {analyzeUsageLabel}
         </div>
       </div>

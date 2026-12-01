@@ -9,6 +9,7 @@ import {
   updateAccountSettings,
   type AccountUser,
 } from "@/lib/account-api";
+import styles from "./AccountPage.module.css";
 
 type SaveState = {
   type: "success" | "error";
@@ -46,7 +47,11 @@ export default function AccountPage() {
   const [saveState, setSaveState] = useState<SaveState>(null);
   const [usageError, setUsageError] = useState<string | null>(null);
   const usageBadgeLabel = isUsageLoading ? "Loading" : usage?.canAnalyzeNow ? "Available" : "Cooling down";
-  const usageBadgeClass = isUsageLoading ? "neutral" : usage?.canAnalyzeNow ? "ok" : "warn";
+  const usageBadgeClass = isUsageLoading
+    ? styles.accountUsageBadgeNeutral
+    : usage?.canAnalyzeNow
+      ? styles.accountUsageBadgeOk
+      : styles.accountUsageBadgeWarn;
 
   useEffect(() => {
     let isActive = true;
@@ -206,52 +211,52 @@ export default function AccountPage() {
                 </div>
               </div>
 
-              <div className="account-usage-card">
-                <div className="account-usage-head">
+              <div className={styles.accountUsageCard}>
+                <div className={styles.accountUsageHead}>
                   <div>
                     <div className="scan-field-label">Analyze quota</div>
                     <p>Current usage is tracked per account and resets every UTC day.</p>
                   </div>
-                  <div className={`account-usage-badge ${usageBadgeClass}`}>
+                  <div className={`${styles.accountUsageBadge} ${usageBadgeClass}`}>
                     {usageBadgeLabel}
                   </div>
                 </div>
 
                 {isUsageLoading ? (
-                  <div className="account-usage-loading">
+                  <div className={styles.accountUsageLoading}>
                     <div className="spinner"></div>
                     <span>Loading quota usage...</span>
                   </div>
                 ) : usage ? (
-                  <div className="account-usage-grid">
-                    <div className="account-usage-metric">
+                  <div className={styles.accountUsageGrid}>
+                    <div className={styles.accountUsageMetric}>
                       <span>Today</span>
                       <strong>
                         {usage.countToday} / {usage.dailyLimit > 0 ? usage.dailyLimit : "∞"}
                       </strong>
                     </div>
-                    <div className="account-usage-metric">
+                    <div className={styles.accountUsageMetric}>
                       <span>Cooldown</span>
                       <strong>{formatSeconds(usage.cooldownSeconds)}</strong>
                     </div>
-                    <div className="account-usage-metric">
+                    <div className={styles.accountUsageMetric}>
                       <span>Next scan</span>
                       <strong>{usage.canAnalyzeNow ? "Now" : `In ${formatSeconds(usage.retryAfterSeconds ?? 0)}`}</strong>
                     </div>
-                    <div className="account-usage-metric">
+                    <div className={styles.accountUsageMetric}>
                       <span>Last analyze</span>
                       <strong>{usage.latestCreatedAt ? new Date(usage.latestCreatedAt).toLocaleString("ru-RU") : "None yet"}</strong>
                     </div>
                   </div>
                 ) : (
-                  <div className="account-usage-loading">
+                  <div className={styles.accountUsageLoading}>
                     <span>Quota usage is unavailable right now.</span>
                   </div>
                 )}
-                {usageError ? <p className="account-usage-error">{usageError}</p> : null}
+                {usageError ? <p className={styles.accountUsageError}>{usageError}</p> : null}
               </div>
 
-              <div className="receipt-editor-actions" style={{ marginTop: "1.5rem" }}>
+              <div className={styles.actionsRow}>
                 <Link href="/" className="btn btn-secondary">
                   Back
                 </Link>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { getProviders, signIn } from "next-auth/react";
 import { FormEvent, useEffect, useState } from "react";
+import styles from "./LoginPage.module.css";
 
 type ProviderMap = Record<string, { id: string; name: string }>;
 
@@ -56,21 +57,21 @@ export default function LoginPage() {
   const hasDevProvider = Boolean(providers?.credentials);
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <div className="login-icon">🧾</div>
+    <div className={styles.loginContainer}>
+      <div className={styles.loginCard}>
+        <div className={styles.loginIcon}>🧾</div>
         <h1>Трекер расходов</h1>
         <p>Войдите, чтобы продолжить</p>
 
         {!providers && (
-          <p className="login-helper">Загружаем доступные способы входа...</p>
+          <p className={styles.loginHelper}>Загружаем доступные способы входа...</p>
         )}
 
         {hasGoogleProvider && (
           <button
             onClick={handleGoogleSignIn}
             disabled={isGoogleLoading || isDevLoading}
-            className="google-btn"
+            className={styles.googleBtn}
           >
             {isGoogleLoading ? (
               <span>Загрузка...</span>
@@ -101,37 +102,37 @@ export default function LoginPage() {
         )}
 
         {hasDevProvider && (
-          <form className="dev-login-box" onSubmit={handleDevSignIn}>
+          <form className={styles.devLoginBox} onSubmit={handleDevSignIn}>
             <input
               type="password"
               value={devPassword}
               onChange={(event) => setDevPassword(event.target.value)}
               placeholder="Пароль для тестового входа"
-              className="dev-login-input"
+              className={styles.devLoginInput}
               autoComplete="off"
             />
             <button
               type="submit"
               disabled={isDevLoading || isGoogleLoading}
-              className="google-btn dev-btn"
+              className={`${styles.googleBtn} ${styles.devBtn}`}
             >
               {isDevLoading ? "Входим..." : "Тестовый вход"}
             </button>
-            {devError && <p className="login-helper login-error">{devError}</p>}
+            {devError && <p className={`${styles.loginHelper} ${styles.loginError}`}>{devError}</p>}
           </form>
         )}
 
         {providers && !hasGoogleProvider && !hasDevProvider && (
-          <p className="login-helper login-error">
+          <p className={`${styles.loginHelper} ${styles.loginError}`}>
             Не настроен ни один способ входа. Проверьте переменные окружения.
           </p>
         )}
 
-        <Link href="/demo" className="google-btn demo-login-link">
+        <Link href="/demo" className={`${styles.googleBtn} ${styles.demoLoginLink}`}>
           Посмотреть демо без входа
         </Link>
 
-        <p className="login-footer">Только для авторизованных пользователей</p>
+        <p className={styles.loginFooter}>Только для авторизованных пользователей</p>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import styles from "./Dashboard.module.css";
 import { truncateLabel } from "./dashboard-helpers";
 import type { CategoryComparisonChartDatum, CategoryComparisonRow, FormatCurrencyFn } from "./types";
 
@@ -34,15 +35,15 @@ export default function CategoryComparisonPanel({
   const chartWidth = Math.max(activeComparisonChartData.length * 96, 560);
 
   return (
-    <section className="dashboard-mobile-panel dashboard-mobile-compare">
-      <div className="dashboard-mobile-compare-head">
-        <div className="dashboard-mobile-panel-head-main">
-          <span className="dashboard-mobile-panel-kicker">Сравнение категорий</span>
+    <section className={`${styles.dashboardMobilePanel} ${styles.dashboardMobileCompare}`}>
+      <div className={styles.dashboardMobileCompareHead}>
+        <div className={styles.dashboardMobilePanelHeadMain}>
+          <span className={styles.dashboardMobilePanelKicker}>Сравнение категорий</span>
           <h3>{comparisonTitle}</h3>
         </div>
         <button
           type="button"
-          className="dashboard-mobile-link-btn dashboard-mobile-compare-toggle"
+          className={`${styles.dashboardMobileLinkBtn} ${styles.dashboardMobileCompareToggle}`}
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-controls="dashboard-category-comparison-content"
@@ -51,17 +52,19 @@ export default function CategoryComparisonPanel({
         </button>
       </div>
 
-      <p className="dashboard-mobile-compare-subtitle">{comparisonSubtitle}</p>
+      <p className={styles.dashboardMobileCompareSubtitle}>{comparisonSubtitle}</p>
 
       {isOpen ? (
         <div id="dashboard-category-comparison-content">
-          <div className="dashboard-mobile-compare-content">
+          <div className={styles.dashboardMobileCompareContent}>
             {activeComparisonRows.length > 0 ? (
               <>
-                <div className="dashboard-mobile-segmented" aria-label="Формат сравнения категорий">
+                <div className={styles.dashboardMobileSegmented} aria-label="Формат сравнения категорий">
                   <button
                     type="button"
-                    className={`dashboard-mobile-segmented-btn ${comparisonView === "bars" ? "active" : ""}`}
+                    className={`${styles.dashboardMobileSegmentedBtn} ${
+                      comparisonView === "bars" ? styles.dashboardMobileSegmentedBtnActive : ""
+                    }`}
                     onClick={() => setComparisonView("bars")}
                     aria-pressed={comparisonView === "bars"}
                   >
@@ -69,7 +72,9 @@ export default function CategoryComparisonPanel({
                   </button>
                   <button
                     type="button"
-                    className={`dashboard-mobile-segmented-btn ${comparisonView === "table" ? "active" : ""}`}
+                    className={`${styles.dashboardMobileSegmentedBtn} ${
+                      comparisonView === "table" ? styles.dashboardMobileSegmentedBtnActive : ""
+                    }`}
                     onClick={() => setComparisonView("table")}
                     aria-pressed={comparisonView === "table"}
                   >
@@ -78,19 +83,19 @@ export default function CategoryComparisonPanel({
                 </div>
 
                 {comparisonView === "bars" ? (
-                  <div className="category-comparison-chart">
-                    <div className="dashboard-mobile-compare-legend">
+                  <div className={styles.categoryComparisonChart}>
+                    <div className={styles.dashboardMobileCompareLegend}>
                       <span>
-                        <i className="current" aria-hidden="true" />
+                        <i className={styles.dashboardMobileCompareLegendCurrent} aria-hidden="true" />
                         {comparisonLeftLabel}
                       </span>
                       <span>
-                        <i className="previous" aria-hidden="true" />
+                        <i className={styles.dashboardMobileCompareLegendPrevious} aria-hidden="true" />
                         {comparisonRightLabel}
                       </span>
                     </div>
-                    <div className="category-comparison-chart-scroll">
-                      <div className="category-comparison-chart-canvas" style={{ minWidth: chartWidth }}>
+                    <div className={styles.categoryComparisonChartScroll}>
+                      <div className={styles.categoryComparisonChartCanvas} style={{ minWidth: chartWidth }}>
                         <ResponsiveContainer width="100%" height={280}>
                           <BarChart
                             data={activeComparisonChartData}
@@ -132,7 +137,7 @@ export default function CategoryComparisonPanel({
                     </div>
                   </div>
                 ) : (
-                  <div className="dashboard-mobile-compare-table">
+                  <div className={styles.dashboardMobileCompareTable}>
                     <table>
                       <thead>
                         <tr>
@@ -144,36 +149,39 @@ export default function CategoryComparisonPanel({
                         </tr>
                       </thead>
                       <tbody>
-                        {activeComparisonTableRows.map((row) => (
-                          <tr
-                            key={`dashboard-mobile-compare-${row.category}`}
-                            className={row.category === "Итого" ? "comparison-total-row" : undefined}
-                          >
-                            <td>{row.category}</td>
-                            <td style={{ textAlign: "right" }}>{formatCurrency(row.currentTotal)}</td>
-                            <td style={{ textAlign: "right" }}>{formatCurrency(row.previousTotal)}</td>
-                            <td
-                              style={{ textAlign: "right" }}
-                              className={row.delta > 0 ? "compare-negative" : row.delta < 0 ? "compare-positive" : "compare-neutral"}
+                        {activeComparisonTableRows.map((row) => {
+                          const deltaClass =
+                            row.delta > 0
+                              ? styles.compareNegative
+                              : row.delta < 0
+                                ? styles.comparePositive
+                                : styles.compareNeutral;
+
+                          return (
+                            <tr
+                              key={`dashboard-mobile-compare-${row.category}`}
+                              className={row.category === "Итого" ? styles.comparisonTotalRow : undefined}
                             >
-                              {row.delta > 0 ? "↑ " : row.delta < 0 ? "↓ " : ""}
-                              {formatCurrency(Math.abs(row.delta))}
-                            </td>
-                            <td
-                              style={{ textAlign: "right" }}
-                              className={row.delta > 0 ? "compare-negative" : row.delta < 0 ? "compare-positive" : "compare-neutral"}
-                            >
-                              {row.percent === null ? "—" : `${row.percent > 0 ? "+" : ""}${row.percent.toFixed(1)}%`}
-                            </td>
-                          </tr>
-                        ))}
+                              <td>{row.category}</td>
+                              <td style={{ textAlign: "right" }}>{formatCurrency(row.currentTotal)}</td>
+                              <td style={{ textAlign: "right" }}>{formatCurrency(row.previousTotal)}</td>
+                              <td style={{ textAlign: "right" }} className={deltaClass}>
+                                {row.delta > 0 ? "↑ " : row.delta < 0 ? "↓ " : ""}
+                                {formatCurrency(Math.abs(row.delta))}
+                              </td>
+                              <td style={{ textAlign: "right" }} className={deltaClass}>
+                                {row.percent === null ? "—" : `${row.percent > 0 ? "+" : ""}${row.percent.toFixed(1)}%`}
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
                 )}
               </>
             ) : (
-              <div className="dashboard-mobile-empty-card">{comparisonEmptyMessage}</div>
+              <div className={styles.dashboardMobileEmptyCard}>{comparisonEmptyMessage}</div>
             )}
           </div>
         </div>

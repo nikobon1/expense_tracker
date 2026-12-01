@@ -2,6 +2,7 @@
 
 import type { FormEvent } from "react";
 import { DASHBOARD_ASSISTANT_SUGGESTIONS } from "./dashboard-helpers";
+import styles from "./DashboardAssistantCard.module.css";
 import type { DashboardAssistantMessage } from "./types";
 
 interface DashboardAssistantCardProps {
@@ -32,16 +33,16 @@ export default function DashboardAssistantCard({
   const isDisabled = isAssistantLoading || isReadOnly || !hasExpenses;
 
   return (
-    <section className="dashboard-ai-card dashboard-ai-card-mobile">
-      <div className="dashboard-ai-head">
+    <section className={styles.dashboardAiCard}>
+      <div className={styles.dashboardAiHead}>
         <div>
-          <span className="dashboard-ai-kicker">AI помощник</span>
+          <span className={styles.dashboardAiKicker}>AI помощник</span>
           <h3>Вопросы по динамике трат</h3>
         </div>
-        <span className="dashboard-ai-context">{currentPeriodLabel}</span>
+        <span className={styles.dashboardAiContext}>{currentPeriodLabel}</span>
       </div>
 
-      <div className="dashboard-ai-suggestions" aria-label="Быстрые вопросы">
+      <div className={styles.dashboardAiSuggestions} aria-label="Быстрые вопросы">
         {DASHBOARD_ASSISTANT_SUGGESTIONS.map((suggestion) => (
           <button
             key={`mobile-assistant-suggestion-${suggestion}`}
@@ -54,29 +55,33 @@ export default function DashboardAssistantCard({
         ))}
       </div>
 
-      <div className="dashboard-ai-thread" aria-live="polite">
+      <div className={styles.dashboardAiThread} aria-live="polite">
         {assistantMessages.length === 0 ? (
-          <p className="dashboard-ai-empty">
+          <p className={styles.dashboardAiEmpty}>
             Спросите, где выросли расходы, какие категории лидируют или что изменилось относительно прошлого периода.
           </p>
         ) : (
           assistantMessages.map((message, index) => (
             <div
               key={`mobile-assistant-message-${index}`}
-              className={`dashboard-ai-message ${message.role}`}
+              className={`${styles.dashboardAiMessage} ${
+                message.role === "user" ? styles.dashboardAiMessageUser : styles.dashboardAiMessageAssistant
+              }`}
             >
               {message.content}
             </div>
           ))
         )}
         {isAssistantLoading ? (
-          <div className="dashboard-ai-message assistant">Смотрю текущие данные...</div>
+          <div className={`${styles.dashboardAiMessage} ${styles.dashboardAiMessageAssistant}`}>
+            Смотрю текущие данные...
+          </div>
         ) : null}
       </div>
 
-      {assistantError ? <div className="dashboard-ai-error">{assistantError}</div> : null}
+      {assistantError ? <div className={styles.dashboardAiError}>{assistantError}</div> : null}
 
-      <form className="dashboard-ai-form" onSubmit={onSubmit}>
+      <form className={styles.dashboardAiForm} onSubmit={onSubmit}>
         <input
           type="text"
           value={assistantQuestion}

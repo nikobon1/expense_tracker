@@ -5,6 +5,7 @@ import CategoryManager from "@/features/expenses/components/CategoryManager";
 import type { AddCategoryResult, DeleteCategoryResult } from "@/features/expenses/hooks/useCategoryOptions";
 import type { ReceiptData, ReceiptItem } from "@/features/expenses/types";
 import { formatCurrencyAmount } from "@/lib/currency";
+import styles from "./ReceiptReviewPanel.module.css";
 
 interface ReceiptReviewPanelProps {
   uploadedImage: string;
@@ -64,17 +65,17 @@ export default function ReceiptReviewPanel({
     });
 
   return (
-    <div className="preview-container">
+    <div className={styles.previewContainer}>
       <div className="card">
         <h3>Загруженный чек</h3>
-        <div className="preview-image">
+        <div className={styles.previewImage}>
           <Image
             src={uploadedImage}
             alt="Чек"
             width={1200}
             height={1800}
             unoptimized
-            className="scan-image"
+            className={styles.scanImage}
           />
         </div>
         <button className="btn btn-secondary btn-full mt-16" onClick={onReset}>
@@ -132,22 +133,22 @@ export default function ReceiptReviewPanel({
                   onChange={(e) => onPurchaseDateManualChange(e.target.value)}
                   placeholder="Например: 14/02/2026"
                   inputMode="numeric"
-                  className="scan-field-input scan-date-manual-input"
+                  className={`scan-field-input ${styles.scanDateManualInput}`}
                 />
                 {purchaseDatePreviewText ? (
-                  <div className="scan-date-preview" aria-live="polite">
+                  <div className={styles.scanDatePreview} aria-live="polite">
                     {purchaseDatePreviewText}
                   </div>
                 ) : null}
                 {purchaseDateWarningText ? (
-                  <div className="scan-date-warning" role="alert">
+                  <div className={styles.scanDateWarning} role="alert">
                     {purchaseDateWarningText}
                   </div>
                 ) : null}
               </div>
             </div>
 
-            <div className="receipt-editor-items-head">
+            <div className={styles.itemsHead}>
               <h4>Категории и позиции</h4>
               <CategoryManager
                 customCategories={customCategories}

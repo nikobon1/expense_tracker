@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import styles from './ThemeToggle.module.css';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -22,7 +23,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="theme-toggle-global"
+      className={styles.themeToggleGlobal}
       onClick={() => setThemeMode((prev) => (prev === 'light' ? 'dark' : 'light'))}
     >
       {themeMode === 'light' ? 'Тёмная тема' : 'Светлая тема'}

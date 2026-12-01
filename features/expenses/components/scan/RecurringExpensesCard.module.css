@@ -1,0 +1,190 @@
+.recurringFormGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.recurringFeedback {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.recurringFeedbackSuccess {
+  color: var(--success);
+}
+
+.recurringFeedbackError {
+  color: var(--error);
+}
+
+.recurringPlans {
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.recurringPlansHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.recurringPlansHeadCopy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.recurringPlansHead h4 {
+  margin: 0;
+}
+
+.recurringPreviewToggle {
+  border: 1px solid color-mix(in srgb, var(--accent-color) 24%, var(--border-color));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-color) 8%, var(--bg-secondary));
+  color: var(--text-primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.recurringPreviewToggle:hover {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, var(--bg-secondary));
+  transform: translateY(-1px);
+}
+
+.recurringPlanList {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.recurringPlanListEmpty {
+  display: none;
+}
+
+.recurringPlanCard {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  background: var(--bg-secondary);
+}
+
+.recurringPlanCard div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.recurringPlanCard strong {
+  font-size: 0.92rem;
+}
+
+.recurringPlanCard span {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.deleteBtn {
+  border: none;
+  background: transparent;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.deleteBtn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.recurringFuture {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--accent-color) 4%, var(--bg-secondary));
+}
+
+.recurringFutureHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.recurringFutureHead h4 {
+  margin: 0;
+}
+
+.recurringFutureList {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.recurringFutureCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.8rem;
+  background: var(--bg-primary);
+}
+
+.recurringFutureCard div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.recurringFutureCard strong {
+  font-size: 0.92rem;
+}
+
+.recurringFutureCard span {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.recurringEmpty {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1024px) {
+  .recurringFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .recurringPlanCard {
+    grid-template-columns: 1fr;
+  }
+
+  .recurringFutureCard {
+    grid-template-columns: 1fr;
+  }
+
+  .recurringPlansHead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recurringPreviewToggle {
+    width: 100%;
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { AddCategoryResult, DeleteCategoryResult } from "@/features/expenses/hooks/useCategoryOptions";
+import styles from "./CategoryManager.module.css";
 
 interface CategoryManagerProps {
   customCategories: string[];
@@ -59,16 +60,16 @@ export default function CategoryManager({
   };
 
   return (
-    <div className="category-manager">
+    <div className={styles.categoryManager}>
       {!isOpen ? (
         <button type="button" className="btn btn-secondary" onClick={() => setIsOpen(true)}>
           + Новая категория
         </button>
       ) : (
-        <div className="category-manager-form">
+        <div className={styles.categoryManagerForm}>
           <input
             type="text"
-            className="scan-field-input category-manager-input"
+            className={`scan-field-input ${styles.categoryManagerInput}`}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Например: Соусы"
@@ -84,7 +85,7 @@ export default function CategoryManager({
             }}
             autoFocus
           />
-          <div className="category-manager-actions">
+          <div className={styles.categoryManagerActions}>
             <button type="button" className="btn btn-primary" onClick={() => void handleSubmit()}>
               Добавить
             </button>
@@ -102,20 +103,20 @@ export default function CategoryManager({
         </div>
       )}
 
-      <div className="category-manager-list">
-        <div className="category-manager-list-head">
+      <div className={styles.categoryManagerList}>
+        <div className={styles.categoryManagerListHead}>
           <span>Пользовательские категории</span>
           <span>{customCategories.length}</span>
         </div>
 
         {customCategories.length > 0 ? (
-          <div className="category-manager-chips">
+          <div className={styles.categoryManagerChips}>
             {customCategories.map((category) => (
-              <div key={category} className="category-manager-chip">
+              <div key={category} className={styles.categoryManagerChip}>
                 <span>{category}</span>
                 <button
                   type="button"
-                  className="category-manager-delete"
+                  className={styles.categoryManagerDelete}
                   onClick={() => void handleDelete(category)}
                   disabled={pendingDelete === category}
                 >
@@ -125,11 +126,21 @@ export default function CategoryManager({
             ))}
           </div>
         ) : (
-          <p className="category-manager-empty">Пока нет пользовательских категорий.</p>
+          <p className={styles.categoryManagerEmpty}>Пока нет пользовательских категорий.</p>
         )}
       </div>
 
-      {feedback && <p className={`category-manager-feedback ${feedback.tone}`}>{feedback.message}</p>}
+      {feedback && (
+        <p
+          className={`${styles.categoryManagerFeedback} ${
+            feedback.tone === "success"
+              ? styles.categoryManagerFeedbackSuccess
+              : styles.categoryManagerFeedbackError
+          }`}
+        >
+          {feedback.message}
+        </p>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
@@ -10,6 +10,7 @@ import { useRecurringExpenses } from '@/features/expenses/hooks/useRecurringExpe
 import { useReceiptFlow } from '@/features/expenses/hooks/useReceiptFlow';
 import { getAccountSettings, getAnalyzeUsage, type AnalyzeUsage } from '@/lib/account-api';
 import { DEFAULT_CURRENCY, normalizeCurrencyCode } from '@/lib/currency';
+import styles from './page.module.css';
 
 function getLocalTodayIso() {
   const now = new Date();
@@ -188,11 +189,11 @@ export default function Home() {
     <div className="app-container">
       <main className="main-full">
         {isOnboardingPreview && (
-          <div className="dev-preview-banner" role="status" aria-live="polite">
-            <div className="dev-preview-banner-copy">
+          <div className={styles.devPreviewBanner} role="status" aria-live="polite">
+            <div className={styles.devPreviewBannerCopy}>
               <strong>Preview mode</strong>
             </div>
-            <div className="dev-preview-banner-actions">
+            <div className={styles.devPreviewBannerActions}>
               <button type="button" className="btn btn-primary" onClick={openManualReceiptEntry}>
                 Открыть ввод
               </button>
@@ -206,9 +207,9 @@ export default function Home() {
         )}
 
         {!isOnboardingPreview && showOnboarding && hasLoadedOnboardingPreference && activeTab === 'scan' && !dashboardData.isLoading && dashboardData.expenses.length === 0 && (
-          <section className="onboarding-card" aria-label="Короткий онбординг">
-            <div className="onboarding-copy">
-              <span className="onboarding-kicker">Короткий старт</span>
+          <section className={styles.onboardingCard} aria-label="Короткий онбординг">
+            <div className={styles.onboardingCopy}>
+              <span className={styles.onboardingKicker}>Короткий старт</span>
               <h2>Сохраните первый расход за 30 секунд</h2>
               <p>
                 Загрузите фото чека или введите сумму вручную, проверьте данные и сохраните.
@@ -216,22 +217,22 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="onboarding-steps">
-              <div className="onboarding-step">
+            <div className={styles.onboardingSteps}>
+              <div className={styles.onboardingStep}>
                 <strong>1</strong>
                 <span>Добавьте чек или сумму.</span>
               </div>
-              <div className="onboarding-step">
+              <div className={styles.onboardingStep}>
                 <strong>2</strong>
                 <span>Проверьте магазин, дату и позиции.</span>
               </div>
-              <div className="onboarding-step">
+              <div className={styles.onboardingStep}>
                 <strong>3</strong>
                 <span>Сохраните и откройте дашборд.</span>
               </div>
             </div>
 
-            <div className="onboarding-actions">
+            <div className={styles.onboardingActions}>
               <button
                 type="button"
                 className="btn btn-primary"

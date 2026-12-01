@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import styles from "./Dashboard.module.css";
 import { DASHBOARD_RANGE_PRESET_OPTIONS, formatPeriodLabel } from "./dashboard-helpers";
 import type { DashboardRangePreset } from "./types";
 
@@ -50,10 +51,10 @@ export default function DashboardFilters({
   };
 
   return (
-    <section className="dashboard-mobile-controls">
-      <div className="dashboard-mobile-date-row">
+    <section className={styles.dashboardMobileControls}>
+      <div className={styles.dashboardMobileDateRow}>
         <div
-          className="dashboard-mobile-date-card dashboard-date-trigger"
+          className={`${styles.dashboardMobileDateCard} ${styles.dashboardDateTrigger}`}
           role="button"
           tabIndex={0}
           onClick={() => openDatePicker(startDateInputRef.current)}
@@ -65,9 +66,9 @@ export default function DashboardFilters({
           }}
         >
           <label htmlFor="dashboard-start-date">Начало периода</label>
-          <span className="dashboard-date-value">{formatPeriodLabel(startDate)}</span>
+          <span className={styles.dashboardDateValue}>{formatPeriodLabel(startDate)}</span>
           <input
-            className="dashboard-date-input-overlay"
+            className={styles.dashboardDateInputOverlay}
             id="dashboard-start-date"
             ref={startDateInputRef}
             type="date"
@@ -78,7 +79,7 @@ export default function DashboardFilters({
           />
         </div>
         <div
-          className="dashboard-mobile-date-card dashboard-date-trigger"
+          className={`${styles.dashboardMobileDateCard} ${styles.dashboardDateTrigger}`}
           role="button"
           tabIndex={0}
           onClick={() => openDatePicker(endDateInputRef.current)}
@@ -90,9 +91,9 @@ export default function DashboardFilters({
           }}
         >
           <label htmlFor="dashboard-end-date">Конец периода</label>
-          <span className="dashboard-date-value">{formatPeriodLabel(endDate)}</span>
+          <span className={styles.dashboardDateValue}>{formatPeriodLabel(endDate)}</span>
           <input
-            className="dashboard-date-input-overlay"
+            className={styles.dashboardDateInputOverlay}
             id="dashboard-end-date"
             ref={endDateInputRef}
             type="date"
@@ -104,11 +105,11 @@ export default function DashboardFilters({
         </div>
       </div>
 
-      <div className="dashboard-mobile-filter-card">
+      <div className={styles.dashboardMobileFilterCard}>
         <label htmlFor="dashboard-range-preset-mobile">Быстрый период</label>
         <select
           id="dashboard-range-preset-mobile"
-          className="dashboard-mobile-select"
+          className={styles.dashboardMobileSelect}
           value={activeRangePreset}
           onChange={(e) => onPresetChange(e.target.value as DashboardRangePreset)}
         >
@@ -120,11 +121,11 @@ export default function DashboardFilters({
         </select>
       </div>
 
-      <div className="dashboard-mobile-filter-card">
+      <div className={styles.dashboardMobileFilterCard}>
         <label htmlFor="dashboard-store-select">Магазин</label>
         <select
           id="dashboard-store-select"
-          className="dashboard-mobile-select"
+          className={styles.dashboardMobileSelect}
           aria-label="Магазин"
           name="dashboardStore"
           value={activeStore}
@@ -138,11 +139,11 @@ export default function DashboardFilters({
           ))}
         </select>
       </div>
-      <div className="dashboard-mobile-filter-card">
+      <div className={styles.dashboardMobileFilterCard}>
         <label htmlFor="dashboard-currency-select">Currency</label>
         <select
           id="dashboard-currency-select"
-          className="dashboard-mobile-select"
+          className={styles.dashboardMobileSelect}
           aria-label="Currency"
           name="dashboardCurrency"
           value={selectedCurrency}

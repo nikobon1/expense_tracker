@@ -1,0 +1,150 @@
+.receiptEditorOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 1200;
+}
+
+.receiptEditorModal {
+  width: min(980px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  overflow: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.receiptEditorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.receiptEditorHeader h3 {
+  margin: 0;
+}
+
+.receiptEditorLoading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: var(--text-secondary);
+}
+
+.receiptEditorCompare {
+  border: 1px solid var(--dashboard-surface-border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background: var(--bg-secondary);
+}
+
+.receiptEditorCompareHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.receiptEditorCompareHead h4 {
+  margin: 0;
+}
+
+.receiptEditorImageWrap {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  width: min(360px, 100%);
+  margin-bottom: 0.75rem;
+}
+
+.receiptEditorImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.receiptEditorSummary {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.receiptEditorSummary ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.35rem;
+  color: var(--dashboard-body);
+  font-size: 0.9rem;
+}
+
+.receiptEditorSummary p {
+  margin: 0;
+  color: var(--dashboard-body);
+}
+
+.receiptEditorSummaryTotals {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  color: var(--dashboard-body);
+  font-size: 0.85rem;
+}
+
+.receiptEditorCommentField {
+  grid-column: 1 / -1;
+}
+
+.receiptEditorCommentInput {
+  min-height: 5.75rem;
+  resize: vertical;
+  font: inherit;
+}
+
+.receiptEditorItemsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.receiptEditorItemsHead h4 {
+  margin: 0;
+}
+
+.receiptEditorHeadActions {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.receiptEditorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .receiptEditorOverlay {
+    padding: 0.75rem;
+  }
+
+  .receiptEditorModal {
+    max-height: calc(100vh - 1.5rem);
+  }
+}

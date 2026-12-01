@@ -1,0 +1,319 @@
+.scanEmptyState {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.scanEmptyState :global(.card) {
+  margin-bottom: 0;
+}
+
+.scanEmptyPanels {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.scanEmptyPanels > :global(.card) {
+  height: 100%;
+  margin-bottom: 0;
+  display: grid;
+  gap: 0.95rem;
+  padding: 1.15rem;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.06), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 252, 0.98));
+  box-shadow: 0 14px 35px rgba(31, 41, 55, 0.06);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.scanEmptyPanels > :global(.card):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(31, 41, 55, 0.09);
+  border-color: rgba(99, 102, 241, 0.18);
+}
+
+.scanPanelCard {
+  align-content: start;
+  grid-auto-rows: min-content;
+}
+
+.scanPanelCardUpload {
+  grid-template-rows: auto auto 1fr;
+}
+
+.scanPanelCardManual,
+.scanPanelCardRecurring {
+  display: flex;
+  flex-direction: column;
+}
+
+.scanPanelCardMain {
+  display: grid;
+  gap: 0.95rem;
+  min-height: 16.5rem;
+}
+
+.scanPanelCardMain > :global(.scan-field-hint) {
+  margin: 0;
+  min-height: 3.7rem;
+}
+
+.scanPanelCardFooter {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.scanPanelCardFooter .categoryManagerPanel {
+  margin-top: 0;
+}
+
+.scanPanelCardManual :global(.scan-form-grid),
+.scanPanelCardRecurring :global(.scan-form-grid) {
+  align-self: start;
+  margin-bottom: 0;
+}
+
+.scanFieldHintGhost {
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.scanPanelCardManual :global(.btn.btn-full),
+.scanPanelCardRecurring :global(.btn.btn-full) {
+  min-height: 3rem;
+  align-self: stretch;
+  white-space: nowrap;
+}
+
+.scanPanelCardRecurring :global(.btn.btn-full) {
+  margin-top: 0;
+}
+
+.scanEmptyPanels > :global(.card):nth-child(2) {
+  background:
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(245, 250, 248, 0.98));
+}
+
+.scanEmptyPanels > :global(.card):nth-child(3) {
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(250, 248, 243, 0.98));
+}
+
+.uploadArea {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.uploadArea:hover {
+  border-color: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.uploadIcon {
+  position: relative;
+  font-size: 0;
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.uploadIcon::before {
+  content: "↗";
+  display: inline-block;
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+.uploadArea p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.uploadArea span {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.scanEmptyPanels .uploadArea {
+  min-height: 12rem;
+  padding: 1.1rem;
+  border-radius: 1.1rem;
+}
+
+.scanEmptyPanels .uploadArea p {
+  max-width: 18rem;
+}
+
+.scanEmptyPanels .uploadIcon {
+  width: 3.9rem;
+  height: 3.9rem;
+  margin: 0 auto 0.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1.3rem;
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.scanEmptyHero {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1rem;
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(244, 248, 252, 0.98));
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  box-shadow: 0 14px 35px rgba(31, 41, 55, 0.06);
+}
+
+.scanEmptyHeroCopy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.scanEmptyKicker {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.scanEmptyHero h3 {
+  margin: 0;
+}
+
+.scanEmptyHero p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+:global(:root[data-theme='dark']) .scanEmptyPanels > :global(.card) {
+  border-color: #2d3040;
+  background:
+    radial-gradient(circle at top right, rgba(99, 102, 241, 0.14), transparent 28%),
+    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.24);
+}
+
+:global(:root[data-theme='dark']) .scanEmptyPanels > :global(.card):nth-child(2) {
+  background:
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
+}
+
+:global(:root[data-theme='dark']) .scanEmptyPanels > :global(.card):nth-child(3) {
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
+}
+
+:global(:root[data-theme='dark']) .scanEmptyPanels .uploadArea {
+  border-color: rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+:global(:root[data-theme='dark']) .scanEmptyPanels .uploadIcon {
+  background: rgba(99, 102, 241, 0.14);
+}
+
+.scanEmptySteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.scanEmptyStep {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.scanEmptyStep strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.scanEmptyStep span {
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.scanEmptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.scanManualGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scanManualTotalField {
+  grid-column: 1 / -1;
+}
+
+.categoryManagerPanel {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.categoryManagerPanel h4 {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .scanEmptyState {
+    grid-template-columns: 1fr;
+  }
+
+  .scanEmptySteps {
+    grid-template-columns: 1fr;
+  }
+
+  .scanEmptyActions {
+    justify-content: stretch;
+  }
+
+  .scanEmptyActions :global(.btn) {
+    flex: 1 1 100%;
+  }
+
+  .scanPanelCardManual :global(.scan-form-grid) {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .scanEmptyPanels {
+    grid-template-columns: 1fr;
+  }
+}

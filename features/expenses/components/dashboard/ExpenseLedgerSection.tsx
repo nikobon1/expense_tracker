@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
+import styles from "./Dashboard.module.css";
 import { formatCountNoun, formatDashboardDate, truncateLabel } from "./dashboard-helpers";
 import type { FormatCurrencyFn, LedgerReceiptGroup, LedgerSortDirection, LedgerSortField } from "./types";
 
@@ -38,21 +39,21 @@ export default function ExpenseLedgerSection({
   formatCurrency,
 }: ExpenseLedgerSectionProps) {
   return (
-    <section className="dashboard-mobile-ledger">
-      <div className="dashboard-mobile-panel-head">
-        <div className="dashboard-mobile-panel-head-main">
-          <span className="dashboard-mobile-panel-kicker">Детализация расходов</span>
+    <section className={styles.dashboardMobileLedger}>
+      <div className={styles.dashboardMobilePanelHead}>
+        <div className={styles.dashboardMobilePanelHeadMain}>
+          <span className={styles.dashboardMobilePanelKicker}>Детализация расходов</span>
           <h3>Последние покупки</h3>
         </div>
-        <span className="dashboard-mobile-panel-note">
+        <span className={styles.dashboardMobilePanelNote}>
           {visibleLedgerReceipts.length} {formatCountNoun(visibleLedgerReceipts.length, "чек", "чека", "чеков")}
         </span>
       </div>
 
-      <div className="dashboard-mobile-ledger-actions">
-        <div className="dashboard-mobile-ledger-filter">
+      <div className={styles.dashboardMobileLedgerActions}>
+        <div className={styles.dashboardMobileLedgerFilter}>
           <select
-            className="dashboard-mobile-select"
+            className={styles.dashboardMobileSelect}
             aria-label="Фильтр детализации по магазину"
             value={ledgerStoreFilter}
             onChange={(e) => onLedgerStoreFilterChange(e.target.value)}
@@ -65,10 +66,12 @@ export default function ExpenseLedgerSection({
             ))}
           </select>
         </div>
-        <div className="dashboard-mobile-sort-group" aria-label="Параметры сортировки покупок">
+        <div className={styles.dashboardMobileSortGroup} aria-label="Параметры сортировки покупок">
           <button
             type="button"
-            className={`dashboard-mobile-sort-mode ${ledgerSortField === "price" ? "active" : ""}`}
+            className={`${styles.dashboardMobileSortMode} ${
+              ledgerSortField === "price" ? styles.dashboardMobileSortModeActive : ""
+            }`}
             aria-label="Сортировать по сумме"
             title="Сортировать по сумме"
             aria-pressed={ledgerSortField === "price"}
@@ -78,7 +81,9 @@ export default function ExpenseLedgerSection({
           </button>
           <button
             type="button"
-            className={`dashboard-mobile-sort-mode ${ledgerSortField === "date" ? "active" : ""}`}
+            className={`${styles.dashboardMobileSortMode} ${
+              ledgerSortField === "date" ? styles.dashboardMobileSortModeActive : ""
+            }`}
             aria-label="Сортировать по дате"
             title="Сортировать по дате"
             aria-pressed={ledgerSortField === "date"}
@@ -89,7 +94,7 @@ export default function ExpenseLedgerSection({
         </div>
         <button
           type="button"
-          className="dashboard-mobile-sort-btn"
+          className={styles.dashboardMobileSortBtn}
           aria-label={
             ledgerSortField === "price"
               ? ledgerSortDirection === "desc"
@@ -111,13 +116,17 @@ export default function ExpenseLedgerSection({
           onClick={onToggleLedgerSortDirection}
         >
           <span
-            className={`dashboard-mobile-sort-arrow ${ledgerSortDirection === "desc" ? "active" : ""}`}
+            className={`${styles.dashboardMobileSortArrow} ${
+              ledgerSortDirection === "desc" ? styles.dashboardMobileSortArrowActive : ""
+            }`}
             aria-hidden="true"
           >
             ↓
           </span>
           <span
-            className={`dashboard-mobile-sort-arrow ${ledgerSortDirection === "asc" ? "active" : ""}`}
+            className={`${styles.dashboardMobileSortArrow} ${
+              ledgerSortDirection === "asc" ? styles.dashboardMobileSortArrowActive : ""
+            }`}
             aria-hidden="true"
           >
             ↑
@@ -125,7 +134,7 @@ export default function ExpenseLedgerSection({
         </button>
       </div>
 
-      <div className="dashboard-mobile-ledger-table">
+      <div className={styles.dashboardMobileLedgerTable}>
         <table>
           <thead>
             <tr>
@@ -154,17 +163,19 @@ export default function ExpenseLedgerSection({
               return (
                 <Fragment key={`mobile-ledger-receipt-${receipt.receiptId}`}>
                   <tr
-                    className={`dashboard-mobile-ledger-row ${isExpanded ? "is-expanded" : ""}`}
+                    className={`${styles.dashboardMobileLedgerRow} ${
+                      isExpanded ? styles.dashboardMobileLedgerRowExpanded : ""
+                    }`}
                     onClick={() => onToggleLedgerReceipt(receipt.receiptId)}
                   >
                     <td>{formatDashboardDate(receipt.date)}</td>
                     <td>
-                      <div className="dashboard-mobile-ledger-store">
+                      <div className={styles.dashboardMobileLedgerStore}>
                         <span>{receipt.store}</span>
                         {!isReadOnly && receipt.sourceType !== "recurring" ? (
                           <button
                             type="button"
-                            className="dashboard-mobile-receipt-link"
+                            className={styles.dashboardMobileReceiptLink}
                             aria-label={`Редактировать чек #${receipt.receiptId}`}
                             onClick={(event) => {
                               event.stopPropagation();
@@ -174,13 +185,13 @@ export default function ExpenseLedgerSection({
                             Редактировать чек #{receipt.receiptId}
                           </button>
                         ) : receipt.sourceType === "recurring" ? (
-                          <span className="dashboard-mobile-ledger-chip">Автосписание</span>
+                          <span className={styles.dashboardMobileLedgerChip}>Автосписание</span>
                         ) : null}
                       </div>
                     </td>
                     <td>
-                      <div className="dashboard-mobile-ledger-summary">
-                        <strong className="dashboard-mobile-ledger-item-cell" title={leadItem}>
+                      <div className={styles.dashboardMobileLedgerSummary}>
+                        <strong className={styles.dashboardMobileLedgerItemCell} title={leadItem}>
                           {itemSummary}
                         </strong>
                         <span>
@@ -192,13 +203,13 @@ export default function ExpenseLedgerSection({
                     <td style={{ textAlign: "right" }}>{formatCurrency(receipt.total)}</td>
                   </tr>
                   {isExpanded ? (
-                    <tr className="dashboard-mobile-ledger-expanded-row">
+                    <tr className={styles.dashboardMobileLedgerExpandedRow}>
                       <td colSpan={5}>
-                        <div className="dashboard-mobile-ledger-expanded">
+                        <div className={styles.dashboardMobileLedgerExpanded}>
                           {receipt.items.map((item) => (
                             <div
                               key={`mobile-ledger-item-${receipt.receiptId}-${item.id}`}
-                              className="dashboard-mobile-ledger-expanded-item"
+                              className={styles.dashboardMobileLedgerExpandedItem}
                             >
                               <div>
                                 <strong>{item.item}</strong>

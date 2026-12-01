@@ -1,0 +1,97 @@
+.priceAlertsCard {
+  margin: 1.1rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--dashboard-surface-border);
+  border-radius: 0.75rem;
+  background: var(--dashboard-card-bg);
+  box-shadow: var(--dashboard-card-shadow);
+}
+
+.priceAlertsHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.priceAlertsKicker {
+  display: block;
+  color: var(--dashboard-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.priceAlertsHead h3 {
+  margin: 0.15rem 0 0;
+  color: var(--dashboard-title);
+  font-size: 1rem;
+}
+
+.priceAlertsHead > span {
+  display: inline-flex;
+  min-width: 1.9rem;
+  min-height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dashboard-rank-border);
+  border-radius: 999px;
+  background: var(--dashboard-rank-bg);
+  color: var(--dashboard-title);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.priceAlertsList {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.priceAlertItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem;
+  border: 1px solid var(--dashboard-rank-border);
+  border-radius: 0.65rem;
+  background: var(--dashboard-rank-bg);
+}
+
+.priceAlertItem strong,
+.priceAlertValues strong {
+  color: var(--dashboard-title);
+}
+
+.priceAlertItem span,
+.priceAlertValues span,
+.priceAlertValues small {
+  display: block;
+  color: var(--dashboard-muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.priceAlertValues {
+  text-align: right;
+}
+
+.priceAlertItemUp .priceAlertValues strong {
+  color: #f0899c;
+}
+
+.priceAlertItemDown .priceAlertValues strong {
+  color: #78d8b1;
+}
+
+@media (max-width: 640px) {
+  .priceAlertItem {
+    grid-template-columns: 1fr;
+  }
+
+  .priceAlertValues {
+    text-align: left;
+  }
+}
