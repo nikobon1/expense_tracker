@@ -1,7 +1,7 @@
 .scanEmptyState {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: 1.5rem;
+  gap: var(--space-4);
   align-items: start;
 }
 
@@ -13,7 +13,7 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: var(--space-4);
   align-items: stretch;
 }
 
@@ -21,24 +21,11 @@
   height: 100%;
   margin-bottom: 0;
   display: grid;
-  gap: 0.95rem;
-  padding: 1.15rem;
-  border: 1px solid rgba(99, 102, 241, 0.1);
-  border-radius: 1.35rem;
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.06), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 252, 0.98));
-  box-shadow: 0 14px 35px rgba(31, 41, 55, 0.06);
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
-}
-
-.scanEmptyPanels > :global(.card):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 42px rgba(31, 41, 55, 0.09);
-  border-color: rgba(99, 102, 241, 0.18);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
 }
 
 .scanPanelCard {
@@ -58,19 +45,17 @@
 
 .scanPanelCardMain {
   display: grid;
-  gap: 0.95rem;
-  min-height: 16.5rem;
+  gap: var(--space-3);
 }
 
 .scanPanelCardMain > :global(.scan-field-hint) {
   margin: 0;
-  min-height: 3.7rem;
 }
 
 .scanPanelCardFooter {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
   display: grid;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .scanPanelCardFooter .categoryManagerPanel {
@@ -84,118 +69,93 @@
 }
 
 .scanFieldHintGhost {
-  visibility: hidden;
-  pointer-events: none;
-  white-space: nowrap;
+  display: none;
 }
 
 .scanPanelCardManual :global(.btn.btn-full),
 .scanPanelCardRecurring :global(.btn.btn-full) {
-  min-height: 3rem;
+  min-height: 48px;
   align-self: stretch;
   white-space: nowrap;
 }
 
-.scanPanelCardRecurring :global(.btn.btn-full) {
-  margin-top: 0;
-}
-
-.scanEmptyPanels > :global(.card):nth-child(2) {
-  background:
-    radial-gradient(circle at top right, rgba(16, 185, 129, 0.08), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(245, 250, 248, 0.98));
-}
-
-.scanEmptyPanels > :global(.card):nth-child(3) {
-  background:
-    radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(250, 248, 243, 0.98));
-}
-
 .uploadArea {
-  border: 2px dashed var(--border-color);
-  border-radius: var(--radius);
-  padding: 3rem 2rem;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   text-align: center;
+  background: var(--bg-surface-subtle);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .uploadArea:hover {
   border-color: var(--accent-primary);
-  background: rgba(99, 102, 241, 0.05);
+  background: var(--accent-soft);
 }
 
 .uploadIcon {
   position: relative;
   font-size: 0;
   line-height: 1;
-  margin-bottom: 0;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-2);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
 }
 
 .uploadIcon::before {
   content: "↗";
   display: inline-block;
-  font-size: 3rem;
-  color: var(--accent);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent-primary);
 }
 
 .uploadArea p {
-  color: var(--text-secondary);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
   margin: 0;
+  max-width: 18rem;
 }
 
 .uploadArea span {
-  font-size: 0.875rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   display: block;
 }
 
 .scanEmptyPanels .uploadArea {
-  min-height: 12rem;
-  padding: 1.1rem;
-  border-radius: 1.1rem;
-}
-
-.scanEmptyPanels .uploadArea p {
-  max-width: 18rem;
-}
-
-.scanEmptyPanels .uploadIcon {
-  width: 3.9rem;
-  height: 3.9rem;
-  margin: 0 auto 0.9rem;
-  display: grid;
-  place-items: center;
-  border-radius: 1.3rem;
-  background: rgba(99, 102, 241, 0.08);
+  min-height: 11.5rem;
+  padding: var(--space-4);
 }
 
 .scanEmptyHero {
   grid-column: 1 / -1;
   display: grid;
-  gap: 1rem;
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(244, 248, 252, 0.98));
-  border: 1px solid rgba(99, 102, 241, 0.14);
-  box-shadow: 0 14px 35px rgba(31, 41, 55, 0.06);
+  gap: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
 }
 
 .scanEmptyHeroCopy {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .scanEmptyKicker {
-  color: var(--accent);
+  color: var(--accent-primary);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -206,68 +166,50 @@
 .scanEmptyHero p {
   margin: 0;
   color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-:global(:root[data-theme='dark']) .scanEmptyPanels > :global(.card) {
-  border-color: #2d3040;
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.14), transparent 28%),
-    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.24);
-}
-
-:global(:root[data-theme='dark']) .scanEmptyPanels > :global(.card):nth-child(2) {
-  background:
-    radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 28%),
-    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
-}
-
-:global(:root[data-theme='dark']) .scanEmptyPanels > :global(.card):nth-child(3) {
-  background:
-    radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 28%),
-    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
-}
-
-:global(:root[data-theme='dark']) .scanEmptyPanels .uploadArea {
-  border-color: rgba(148, 163, 184, 0.2);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-:global(:root[data-theme='dark']) .scanEmptyPanels .uploadIcon {
-  background: rgba(99, 102, 241, 0.14);
+  font-size: var(--text-sm);
+  line-height: 1.45;
 }
 
 .scanEmptySteps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
 .scanEmptyStep {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.85rem;
-  border-radius: 0.85rem;
-  border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
 }
 
 .scanEmptyStep strong {
-  color: var(--accent);
-  font-size: 1rem;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .scanEmptyStep span {
   color: var(--text-secondary);
-  font-size: 0.86rem;
-  line-height: 1.45;
+  font-size: var(--text-xs);
+  line-height: 1.4;
 }
 
 .scanEmptyActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
 .scanManualGrid {
@@ -279,19 +221,26 @@
 }
 
 .categoryManagerPanel {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
   display: grid;
-  gap: 0.65rem;
+  gap: var(--space-3);
 }
 
 .categoryManagerPanel h4 {
   margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 @media (max-width: 1024px) {
   .scanEmptyState {
+    grid-template-columns: 1fr;
+  }
+
+  .scanEmptyPanels {
     grid-template-columns: 1fr;
   }
 
@@ -300,20 +249,22 @@
   }
 
   .scanEmptyActions {
-    justify-content: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .scanEmptyActions :global(.btn) {
-    flex: 1 1 100%;
-  }
-
-  .scanPanelCardManual :global(.scan-form-grid) {
-    margin-bottom: 0;
+  .scanManualGrid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 640px) {
-  .scanEmptyPanels {
-    grid-template-columns: 1fr;
+  .scanEmptyHeroCopy p,
+  .scanEmptySteps {
+    display: none;
+  }
+
+  .scanEmptyHero {
+    gap: var(--space-3);
   }
 }

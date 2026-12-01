@@ -1,18 +1,25 @@
 .themeToggleGlobal {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  left: var(--screen-padding-x);
   z-index: 1000;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--bg-card);
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 0.8rem;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .themeToggleGlobal:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--border-strong);
+  background: var(--bg-surface-subtle);
 }

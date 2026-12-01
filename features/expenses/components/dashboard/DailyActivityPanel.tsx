@@ -60,20 +60,21 @@ export default function DailyActivityPanel({
     return (
       <div
         style={{
-          background: "#1a1a24",
-          border: "1px solid #27272a",
-          borderRadius: 10,
+          background: "var(--bg-surface)",
+          border: "1px solid var(--border-strong)",
+          borderRadius: 12,
           padding: "10px 12px",
-          minWidth: 220,
-          maxWidth: 280,
-          boxShadow: "0 10px 25px rgba(0,0,0,0.25)",
+          minWidth: 210,
+          maxWidth: 270,
+          boxShadow: "var(--shadow-floating)",
+          fontVariantNumeric: "tabular-nums",
         }}
       >
-        <div style={{ color: "#e4e4e7", fontWeight: 600, marginBottom: 6 }}>
+        <div style={{ color: "var(--text-primary)", fontWeight: 600, marginBottom: 4 }}>
           {formatDashboardDate(String(label ?? point.date))}
         </div>
-        <div style={{ color: "#fafafa", fontWeight: 700, marginBottom: 2 }}>{formatCurrency(point.amount)}</div>
-        <div style={{ color: "#a1a1aa", fontSize: 12, marginBottom: point.receiptSegments.length ? 8 : 0 }}>
+        <div style={{ color: "var(--text-primary)", fontWeight: 700, marginBottom: 2 }}>{formatCurrency(point.amount)}</div>
+        <div style={{ color: "var(--text-secondary)", fontSize: 12, marginBottom: point.receiptSegments.length ? 8 : 0 }}>
           {count} {receiptLabel}
         </div>
 
@@ -93,10 +94,10 @@ export default function DailyActivityPanel({
                     boxShadow: "0 0 0 1px rgba(255,255,255,0.12) inset",
                   }}
                 />
-                <span style={{ color: "#d4d4d8", fontSize: 12, lineHeight: 1.2 }}>
+                <span style={{ color: "var(--text-secondary)", fontSize: 12, lineHeight: 1.2 }}>
                   {segment.store || "Без магазина"} #{segment.receiptId}
                 </span>
-                <span style={{ color: "#f4f4f5", fontSize: 12, fontWeight: 600 }}>{formatCurrency(segment.amount)}</span>
+                <span style={{ color: "var(--text-primary)", fontSize: 12, fontWeight: 600 }}>{formatCurrency(segment.amount)}</span>
               </div>
             ))}
           </div>
@@ -137,9 +138,9 @@ export default function DailyActivityPanel({
         ) : null}
 
         {clippedBarPath ? (
-          <path d={clippedBarPath} fill={isActive ? "#4f46e5" : "#6366f1"} />
+          <path d={clippedBarPath} fill={isActive ? "var(--accent-primary-hover)" : "var(--accent-primary)"} />
         ) : (
-          <rect x={x} y={y} width={width} height={height} rx={4} ry={4} fill={isActive ? "#4f46e5" : "#6366f1"} />
+          <rect x={x} y={y} width={width} height={height} rx={4} ry={4} fill={isActive ? "var(--accent-primary-hover)" : "var(--accent-primary)"} />
         )}
 
         {canSplit &&
@@ -207,7 +208,7 @@ export default function DailyActivityPanel({
         x={x + width / 2}
         y={y - (payload.isClipped ? 12 : 8)}
         textAnchor="middle"
-        fill={payload.isClipped ? "#fafafa" : "#d4d4d8"}
+        fill={payload.isClipped ? "var(--text-primary)" : "var(--text-secondary)"}
         fontSize={payload.isClipped ? 12 : 11}
         fontWeight={payload.isClipped ? 700 : 500}
       >
@@ -254,7 +255,7 @@ export default function DailyActivityPanel({
                 tickLine={false}
               />
               <Tooltip content={(props) => renderDailyTooltip(props as DailyTooltipContentProps)} />
-              <Bar dataKey="chartAmount" fill="#7c3aed" radius={[8, 8, 0, 0]} shape={renderDailyBar}>
+              <Bar dataKey="chartAmount" fill="var(--accent-primary)" radius={[8, 8, 0, 0]} shape={renderDailyBar}>
                 <LabelList
                   dataKey="chartAmount"
                   position="top"

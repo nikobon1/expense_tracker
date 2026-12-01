@@ -1,140 +1,197 @@
 .dashboardSurface {
   display: grid;
-  gap: 1.5rem;
-  color: var(--dashboard-shell-text);
+  gap: var(--space-4);
+  color: var(--text-primary);
 }
 
 .dashboardSurface :global(.btn-secondary) {
-  background: var(--dashboard-secondary-btn-bg);
-  color: var(--dashboard-secondary-btn-color);
-  border: 1px solid var(--dashboard-secondary-btn-border);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
 }
 
-.dashboardSurface :global(.btn-secondary):hover {
-  border-color: var(--dashboard-link);
-  background: var(--dashboard-secondary-btn-hover-bg);
+.dashboardSurface :global(.btn-secondary):hover:not(:disabled) {
+  border-color: var(--border-strong);
 }
 
 .dashboardSurface :global(.btn-primary) {
-  background: var(--dashboard-primary-btn-bg);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
-.dashboardSurface :global(.btn-primary):hover {
-  box-shadow: var(--dashboard-primary-btn-shadow);
+.dashboardSurface :global(.btn-primary):hover:not(:disabled) {
+  background: var(--accent-primary-hover);
 }
 
 .dashboardSurface :global(th) {
-  color: var(--dashboard-muted);
+  color: var(--text-secondary);
 }
 
 .dashboardSurface :global(td input),
 .dashboardSurface :global(td select) {
-  background: var(--dashboard-form-bg);
-  border: 1px solid var(--dashboard-form-border);
-  color: var(--dashboard-form-text);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
 }
 
 .dashboardSurface :global(td),
 .dashboardSurface :global(.total-label),
 .dashboardSurface :global(.total-value) {
-  color: var(--dashboard-body);
+  color: var(--text-primary);
 }
 
 .dashboardSurface :global(.table-container) {
-  border-color: var(--dashboard-surface-border);
+  border-color: var(--border-subtle);
 }
 
 .dashboardSurface :global(table) {
-  color: var(--dashboard-body);
+  color: var(--text-primary);
 }
 
 .dashboardSurface :global(th),
 .dashboardSurface :global(td) {
-  border-bottom-color: var(--dashboard-rank-border);
+  border-bottom-color: var(--border-subtle);
 }
 
 .dashboardSurface :global(.empty-state) {
-  color: var(--dashboard-muted);
+  color: var(--text-secondary);
 }
 
 .dashboardMobileShell {
-  min-height: 100vh;
-  padding: 0 0 7.5rem;
-  background: var(--dashboard-mobile-shell-bg);
+  min-height: 100%;
+  padding: 0 0 calc(var(--safe-bottom) + 92px);
+  background: transparent;
 }
 
 .dashboardMobileFrame {
-  width: min(100%, 430px);
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
+/* Header */
 .dashboardMobileTopbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.5rem;
+  gap: var(--space-3);
+  padding-top: var(--space-1);
 }
 
 .dashboardMobileTopbarActions {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--space-2);
+  flex-shrink: 0;
 }
 
+.dashboardMobileKicker {
+  margin-bottom: 2px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dashboardMobileTopbar h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.dashboardMobileAvatar {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--accent-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.dashboardDesktopTopAction {
+  display: none;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dashboardDesktopTopAction:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-subtle);
+}
+
+/* Analyze Usage Banner */
 .dashboardUsageBanner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.95rem 1rem;
-  border: 1px solid rgba(99, 102, 241, 0.14);
-  border-radius: 1.25rem;
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.08), transparent 28%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(244, 248, 252, 0.98));
-  box-shadow: 0 14px 35px rgba(31, 41, 55, 0.06);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
 }
 
 .dashboardUsageBannerCopy {
   display: grid;
-  gap: 0.3rem;
+  gap: 2px;
   min-width: 0;
 }
 
 .dashboardUsageBannerKicker {
   color: var(--accent-primary);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .dashboardUsageBannerMain {
   display: grid;
-  gap: 0.2rem;
+  gap: 2px;
 }
 
 .dashboardUsageBannerMain strong {
   color: var(--text-primary);
-  font-size: 0.92rem;
-  line-height: 1.35;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
 
 .dashboardUsageBannerMain span {
   color: var(--text-secondary);
-  font-size: 0.8rem;
-  line-height: 1.35;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
 
 .dashboardUsageBannerBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.34rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.74rem;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -142,100 +199,39 @@
 }
 
 .dashboardUsageBannerBadgeOk {
-  background: rgba(34, 197, 94, 0.12);
-  color: var(--success);
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  background: var(--status-success-soft);
+  color: var(--status-success);
+  border: 1px solid var(--status-success);
 }
 
 .dashboardUsageBannerBadgeWarn {
-  background: rgba(245, 158, 11, 0.12);
-  color: var(--warning);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  background: var(--status-warning-soft);
+  color: var(--status-warning);
+  border: 1px solid var(--status-warning);
 }
 
 .dashboardUsageBannerBadgeNeutral {
-  background: rgba(148, 163, 184, 0.1);
+  background: var(--bg-surface-subtle);
   color: var(--text-secondary);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid var(--border-subtle);
 }
 
-:global(:root[data-theme='dark']) .dashboardUsageBanner {
-  border-color: rgba(148, 163, 184, 0.16);
-  background:
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 28%),
-    linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(8, 15, 27, 0.96));
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.26);
-}
-
-:global(:root[data-theme='dark']) .dashboardUsageBannerKicker {
-  color: #93c5fd;
-}
-
-:global(:root[data-theme='dark']) .dashboardUsageBannerMain strong {
-  color: #f8fafc;
-}
-
-:global(:root[data-theme='dark']) .dashboardUsageBannerMain span {
-  color: #cbd5e1;
-}
-
-:global(:root[data-theme='dark']) .dashboardUsageBannerBadgeNeutral {
-  background: rgba(148, 163, 184, 0.16);
-  color: #e2e8f0;
-  border-color: rgba(148, 163, 184, 0.24);
-}
-
-.dashboardMobileKicker {
-  margin-bottom: 0.35rem;
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.dashboardMobileTopbar h2 {
-  margin: 0;
-  color: var(--dashboard-mobile-heading);
-  font-size: clamp(1.8rem, 5vw, 2.2rem);
-  line-height: 1;
-}
-
-.dashboardMobileAvatar {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  background: var(--dashboard-mobile-avatar-bg);
-  color: var(--dashboard-mobile-avatar-color);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  box-shadow: var(--dashboard-mobile-avatar-shadow);
-}
-
-.dashboardDesktopTopAction {
-  display: none;
-  min-height: 2.9rem;
-  padding: 0 1.15rem;
-  border: 1px solid var(--dashboard-mobile-top-action-border);
-  border-radius: 999px;
-  background: var(--dashboard-mobile-top-action-bg);
-  color: var(--dashboard-mobile-top-action-color);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
+/* Filters — Compact Multi-Row Bar on Mobile */
 .dashboardMobileControls {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
 .dashboardMobileDateRow {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--space-2);
+}
+
+.dashboardMobileControls > .dashboardMobileFilterCard:last-child {
+  grid-column: 1 / -1;
 }
 
 .dashboardMobileDateCard,
@@ -243,25 +239,32 @@
 .dashboardMobilePanel,
 .dashboardMobileLedger,
 .dashboardMobileEmpty {
-  border: 1px solid var(--dashboard-mobile-card-border);
-  border-radius: 1.5rem;
-  background: var(--dashboard-mobile-card-bg);
-  box-shadow: var(--dashboard-mobile-card-shadow);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
 }
 
 .dashboardMobileDateCard,
 .dashboardMobileFilterCard {
+  min-width: 0;
+  min-height: 60px;
   display: grid;
-  gap: 0.45rem;
-  padding: 0.9rem 1rem;
+  align-content: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
 }
 
 .dashboardMobileDateCard label,
 .dashboardMobileFilterCard label {
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dashboardDateTrigger {
@@ -279,12 +282,10 @@
 .dashboardDateValue {
   display: block;
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  background: var(--bg-card);
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardDateInputOverlay {
@@ -294,6 +295,7 @@
   height: 100%;
   opacity: 0;
   cursor: pointer;
+  font-size: var(--text-base);
 }
 
 .dashboardMobileDateCard .dashboardDateValue {
@@ -301,118 +303,158 @@
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--dashboard-mobile-heading);
-  font-size: 0.98rem;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dashboardMobileDateCard input,
 .dashboardMobileSelect {
   width: 100%;
+  min-width: 0;
   border: none;
   background: transparent;
-  color: var(--dashboard-mobile-heading);
-  font-size: 0.98rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 600;
   outline: none;
+  text-overflow: ellipsis;
 }
 
 .dashboardMobileSelect {
   appearance: none;
+  min-height: var(--touch-target);
+  cursor: pointer;
 }
 
 .dashboardMobileSelect option {
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-primary);
 }
 
+/* Hero Summary Card */
 .dashboardMobileSummary {
   display: grid;
-  gap: 1rem;
-  padding: 1.2rem;
-  border-radius: 1.8rem;
-  background: var(--dashboard-mobile-summary-bg);
-  box-shadow: var(--dashboard-mobile-summary-shadow);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
 }
 
 .dashboardMobileSummaryMain,
 .dashboardMobileSummarySide {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-3);
 }
 
 .dashboardMobileSummaryHead span,
 .dashboardMobileSummaryFoot span,
 .dashboardMobilePanelKicker,
 .dashboardMobilePanelNote {
-  color: var(--dashboard-mobile-summary-muted);
+  color: var(--text-secondary);
 }
 
 .dashboardMobileSummaryHead span,
 .dashboardMobilePanelKicker {
   display: block;
-  margin-bottom: 0.3rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .dashboardMobileSummaryHead strong {
   display: block;
-  color: #fff;
-  font-size: clamp(2rem, 8vw, 2.7rem);
-  line-height: 0.95;
+  color: var(--text-primary);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardMobileSummaryHead p {
-  margin-top: 0.45rem;
-  color: rgba(248, 245, 255, 0.82);
-  font-size: 0.9rem;
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.35;
 }
 
 .dashboardMobileSummaryPills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: var(--space-2);
+}
+
+.dashboardMobileSummaryPills :global(.empty-state) {
+  grid-column: 1 / -1;
+  padding: var(--space-3);
+  font-size: var(--text-sm);
 }
 
 .dashboardMobileSummaryPill {
   display: grid;
-  gap: 0.2rem;
-  padding: 0.75rem 0.8rem;
-  border-radius: 1rem;
-  border: 1px solid var(--dashboard-mobile-summary-pill-border);
-  background: var(--dashboard-mobile-summary-pill-bg);
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
 }
 
 .dashboardMobileSummaryPill span {
-  color: var(--dashboard-mobile-summary-muted);
-  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dashboardMobileSummaryPill strong {
-  color: #fff;
-  font-size: 0.98rem;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dashboardMobileSummaryCompare {
   display: grid;
-  gap: 0.55rem;
+  gap: var(--space-2);
 }
 
 .dashboardMobileSummaryRow {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.6rem;
-  color: #fff;
-  font-size: 0.8rem;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboardMobileSummaryRow strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardMobileSummaryTrack {
   width: 100%;
-  height: 0.42rem;
-  border-radius: 999px;
+  height: 6px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--bg-surface-subtle);
 }
 
 .dashboardMobileSummaryFill {
@@ -421,87 +463,106 @@
 }
 
 .dashboardMobileSummaryFillCurrent {
-  background: linear-gradient(90deg, #ffffff, #e9d5ff);
+  background: var(--accent-primary);
 }
 
 .dashboardMobileSummaryFillPrevious {
-  background: rgba(233, 213, 255, 0.55);
+  background: var(--border-strong);
 }
 
 .dashboardMobileSummaryFoot {
   display: grid;
-  gap: 0.75rem;
-  padding: 0.9rem 1rem;
-  font-size: 0.82rem;
-  border: 1px solid var(--dashboard-mobile-summary-foot-border);
-  border-radius: 1.2rem;
-  background: var(--dashboard-mobile-summary-foot-bg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  font-size: var(--text-xs);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
 }
 
 .dashboardMobileSummaryFootItem {
   display: grid;
-  gap: 0.15rem;
+  gap: 2px;
+  align-content: start;
+  min-width: 0;
 }
 
 .dashboardMobileSummaryFootItem strong {
-  color: var(--dashboard-mobile-heading);
-  font-size: 0.96rem;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardMobileSummaryFootItem p {
   margin: 0;
-  color: #fff;
-  font-size: 0.92rem;
+  color: var(--accent-primary);
+  font-size: var(--text-sm);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardMobileSummaryActions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: var(--space-2);
 }
 
 .dashboardMobileActionBtn {
-  min-height: 2.9rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
   border: none;
-  border-radius: 999px;
-  background: var(--dashboard-mobile-action-bg);
-  color: var(--dashboard-mobile-action-color);
-  font-size: 0.92rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.dashboardMobileActionBtn:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
 }
 
 .dashboardMobileActionBtnGhost {
-  border: 1px solid var(--dashboard-mobile-action-ghost-border);
-  background: var(--dashboard-mobile-action-ghost-bg);
-  color: #fff;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}
+
+.dashboardMobileActionBtnGhost:hover:not(:disabled) {
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-strong);
 }
 
 .dashboardMobileActionBtn:disabled,
 .dashboardMobileScanFab:disabled,
 .dashboardMobileNav button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* Analytical Panels */
 .dashboardMobilePanels {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .dashboardMobilePanel,
 .dashboardMobileLedger,
 .dashboardMobileEmpty {
-  padding: 1.15rem;
+  padding: var(--space-4);
 }
 
 .dashboardMobilePanelHead {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.95rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .dashboardMobilePanelHeadMain {
@@ -511,27 +572,26 @@
 .dashboardMobilePanelActions {
   display: grid;
   justify-items: end;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .dashboardDrilldownBtn {
-  border: 1px solid var(--border-color);
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
   color: var(--text-primary);
-  border-radius: 999px;
-  min-height: 2rem;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.78rem;
+  border-radius: var(--radius-pill);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  font-family: inherit;
+  font-size: var(--text-xs);
   font-weight: 600;
   line-height: 1.1;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .dashboardDrilldownBtn:hover {
-  background: var(--bg-card);
-  border-color: var(--dashboard-rank-active-border);
-  transform: translateY(-1px);
+  border-color: var(--accent-primary);
 }
 
 .dashboardMobilePanelActions .dashboardDrilldownBtn {
@@ -542,123 +602,130 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-2);
 }
 
 .categoryBreadcrumbMobile {
-  margin-top: 0.1rem;
-  margin-bottom: 0.85rem;
+  margin-top: 0;
+  margin-bottom: var(--space-3);
 }
 
 .categoryBreadcrumbItem,
 .categoryBreadcrumbCurrent {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
-  padding: 0.35rem 0.72rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
   line-height: 1.1;
 }
 
-.categoryBreadcrumbMobile .categoryBreadcrumbItem,
-.categoryBreadcrumbMobile .categoryBreadcrumbCurrent {
-  font-size: 0.78rem;
-}
-
 .categoryBreadcrumbItem {
-  border: 1px solid var(--dashboard-form-border);
-  background: var(--dashboard-form-bg);
-  color: var(--dashboard-form-text);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .categoryBreadcrumbItem:hover {
-  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--border-strong);
 }
 
 .categoryBreadcrumbCurrent {
-  border: 1px solid var(--dashboard-rank-active-border);
-  background: var(--dashboard-rank-active-bg);
-  color: var(--dashboard-rank-active-color);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  border: 1px solid var(--accent-primary);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
 }
 
 .categoryBreadcrumbSeparator {
-  color: var(--dashboard-muted);
-  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
 }
 
 .dashboardCategoryExcludeBox {
   display: grid;
-  gap: 0.6rem;
-  margin-bottom: 0.75rem;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .dashboardCategoryExcludeToggle,
 .dashboardCategoryExcludeChip,
 .dashboardCategoryExcludeClear {
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-secondary);
+  min-height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
   color: var(--text-primary);
+  font-family: inherit;
   cursor: pointer;
 }
 
 .dashboardCategoryExcludeToggle {
   justify-self: start;
-  padding: 0.45rem 0.8rem;
-  font-size: 0.8rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 .dashboardCategoryExcludeToggleActive {
-  border-color: rgba(99, 102, 241, 0.45);
-  background: rgba(99, 102, 241, 0.12);
-  color: #c7d2fe;
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
 }
 
 .dashboardCategoryExcludeChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .dashboardCategoryExcludeChip {
-  padding: 0.35rem 0.7rem;
-  font-size: 0.78rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 500;
 }
 
 .dashboardCategoryExcludeChipActive {
-  border-color: rgba(248, 113, 113, 0.5);
-  background: rgba(127, 29, 29, 0.22);
-  color: #fecaca;
+  border-color: var(--status-danger);
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
 }
 
 .dashboardCategoryExcludeClear {
   justify-self: start;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.76rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .dashboardMobilePanelHead h3,
 .dashboardMobileEmpty h3 {
   margin: 0;
-  color: var(--dashboard-mobile-heading);
-  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .dashboardMobilePanelNote {
-  font-size: 0.8rem;
-  color: var(--dashboard-mobile-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .dashboardMobileLinkBtn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  display: inline-flex;
+  align-items: center;
   border: none;
   background: transparent;
-  color: var(--dashboard-mobile-link);
-  font-size: 0.78rem;
+  color: var(--accent-primary);
+  font-family: inherit;
+  font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -672,148 +739,206 @@
   inset: 0;
   display: grid;
   place-content: center;
-  gap: 0.2rem;
+  gap: 2px;
   text-align: center;
   pointer-events: none;
 }
 
 .dashboardMobileDonutCenter span,
 .dashboardMobileActivityMeta span {
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
 }
 
 .dashboardMobileDonutCenter strong,
 .dashboardMobileActivityMeta strong {
-  color: var(--dashboard-mobile-heading);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboardMobileDonutCenter strong {
+  font-size: var(--text-xl);
+  font-weight: 700;
 }
 
 .dashboardMobileLedgerChip {
   display: inline-flex;
   align-items: center;
-  padding: 0.16rem 0.42rem;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.12);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
   color: var(--accent-primary);
-  font-size: 0.72rem;
+  font-size: 0.6875rem;
   font-weight: 600;
+}
+
+.dashboardMobileActivityMeta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dashboardMobileActivityMeta > div {
+  display: grid;
+  gap: 2px;
+  align-content: start;
 }
 
 .dashboardMobileActivityMeta span,
 .dashboardMobileActivityMeta strong {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.35;
-  font-weight: 400;
 }
 
 .dashboardMobileActivityMeta strong {
-  color: var(--dashboard-mobile-link);
+  color: var(--accent-primary);
+  font-weight: 600;
 }
 
+/* Category List — Clean Horizontal Rows */
 .dashboardMobileCategoryList {
   display: grid;
-  gap: 0.7rem;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 .dashboardMobileCategoryListScrollable {
   max-height: 22rem;
   overflow-y: auto;
-  padding-right: 0.2rem;
+  padding-right: 2px;
 }
 
-.dashboardMobileCategoryListScrollable::-webkit-scrollbar {
-  width: 0.4rem;
-}
-
-.dashboardMobileCategoryListScrollable::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.35);
-}
-
-.dashboardMobileLedgerActions {
-  display: flex;
-  justify-content: flex-start;
+.dashboardMobileCategoryBtn {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 0.75rem;
-}
-
-.dashboardMobileLedgerFilter {
-  min-width: 11.5rem;
-  padding: 0.52rem 0.8rem;
-  border: 1px solid var(--dashboard-mobile-inline-border);
-  border-radius: 999px;
-  background: var(--dashboard-mobile-inline-bg);
-  flex: 1 1 12rem;
-}
-
-.dashboardMobileSortGroup {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.18rem;
-  border: 1px solid var(--dashboard-mobile-inline-border);
-  border-radius: 999px;
-  background: var(--dashboard-mobile-inline-bg);
-}
-
-.dashboardMobileSortMode {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.1rem;
-  min-height: 2rem;
-  padding: 0 0.6rem;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.86rem;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
   cursor: pointer;
+  color: var(--text-primary);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.dashboardMobileSortModeActive {
-  background: var(--dashboard-mobile-chip-active-bg);
-  color: var(--dashboard-mobile-heading);
+.dashboardMobileCategoryBtnActive {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
 }
 
+.dashboardMobileCategoryDot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+}
+
+.dashboardMobileCategoryBtn div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dashboardMobileCategoryBtn strong {
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboardMobileCategoryBtn span {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboardMobileCategoryBtn b {
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dashboardMobileCategoryBtnActive strong,
+.dashboardMobileCategoryBtnActive b {
+  color: var(--accent-primary);
+}
+
+/* Category Comparison */
 .dashboardMobileCompare {
   display: grid;
-  gap: 0.9rem;
+  gap: var(--space-3);
 }
 
 .dashboardMobileCompareHead {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .dashboardMobileCompareToggle {
   flex-shrink: 0;
-  margin-top: 0.1rem;
 }
 
 .dashboardMobileCompareSubtitle {
-  margin: -0.2rem 0 0;
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  margin: calc(-1 * var(--space-2)) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.4;
 }
 
 .dashboardMobileCompareContent {
   display: grid;
-  gap: 0.85rem;
+  gap: var(--space-3);
+}
+
+.dashboardMobileSegmented {
+  display: inline-flex;
+  justify-self: start;
+  gap: var(--space-1);
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+}
+
+.dashboardMobileSegmentedBtn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboardMobileSegmentedBtnActive {
+  background: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .categoryComparisonChart {
   display: grid;
-  gap: 0.8rem;
-  padding: 0.9rem 0.95rem 0.7rem;
-  border: 1px solid var(--dashboard-mobile-table-border);
-  border-radius: 1rem;
-  background: var(--dashboard-mobile-table-bg);
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
 }
 
 .categoryComparisonChartScroll {
@@ -828,37 +953,37 @@
 .dashboardMobileCompareLegend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem 1rem;
+  gap: var(--space-3) var(--space-4);
 }
 
 .dashboardMobileCompareLegend span {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--dashboard-mobile-table-text);
-  font-size: 0.78rem;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
 }
 
 .dashboardMobileCompareLegend i {
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 999px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
   display: inline-block;
 }
 
 .dashboardMobileCompareLegendCurrent {
-  background: #a855f7;
+  background: var(--accent-primary);
 }
 
 .dashboardMobileCompareLegendPrevious {
-  background: var(--dashboard-muted);
+  background: var(--text-tertiary);
 }
 
 .dashboardMobileCompareTable {
   overflow-x: auto;
-  border: 1px solid var(--dashboard-mobile-table-border);
-  border-radius: 1rem;
-  background: var(--dashboard-mobile-table-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
 }
 
 .dashboardMobileCompareTable table {
@@ -869,21 +994,22 @@
 
 .dashboardMobileCompareTable th,
 .dashboardMobileCompareTable td {
-  padding: 0.78rem 0.9rem;
-  border-bottom: 1px solid var(--dashboard-mobile-table-border);
-  color: var(--dashboard-mobile-table-text);
-  font-size: 0.82rem;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardMobileCompareTable th {
-  color: var(--dashboard-mobile-table-muted);
-  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .comparisonTotalRow td {
-  background: rgba(148, 163, 184, 0.08);
+  background: var(--accent-soft);
   font-weight: 700;
 }
 
@@ -891,26 +1017,106 @@
   border-bottom: none;
 }
 
-.comparePositive {
-  color: #78d8b1;
+.dashboardMobileCompareTable td.comparePositive {
+  color: var(--status-success);
   font-weight: 600;
 }
 
-.compareNegative {
-  color: #f0899c;
+.dashboardMobileCompareTable td.compareNegative {
+  color: var(--status-danger);
   font-weight: 600;
 }
 
-.compareNeutral {
-  color: var(--dashboard-muted);
+.dashboardMobileCompareTable td.compareNeutral {
+  color: var(--text-tertiary);
+}
+
+/* Expense Ledger */
+.dashboardMobileLedgerActions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.dashboardMobileLedgerFilter {
+  min-width: 11rem;
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  flex: 1 1 11rem;
+}
+
+.dashboardMobileSortGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+}
+
+.dashboardMobileSortMode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboardMobileSortModeActive {
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+.dashboardMobileSortBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  gap: 2px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.dashboardMobileSortArrow {
+  font-size: var(--text-base);
+  line-height: 1;
+  color: var(--text-tertiary);
+}
+
+.dashboardMobileSortArrowActive {
+  color: var(--accent-primary);
+  font-weight: 700;
 }
 
 .dashboardMobileLedgerTable {
-  max-height: 22rem;
+  max-height: 24rem;
   overflow: auto;
-  border: 1px solid var(--dashboard-mobile-table-border);
-  border-radius: 1rem;
-  background: var(--dashboard-mobile-table-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
 }
 
 .dashboardMobileLedgerTable table {
@@ -921,16 +1127,17 @@
 
 .dashboardMobileLedgerTable th,
 .dashboardMobileLedgerTable td {
-  padding: 0.78rem 0.9rem;
-  border-bottom: 1px solid var(--dashboard-mobile-table-border);
-  color: var(--dashboard-mobile-table-text);
-  font-size: 0.82rem;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
   vertical-align: middle;
 }
 
 .dashboardMobileLedgerTable th {
-  color: var(--dashboard-mobile-table-muted);
-  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -944,77 +1151,73 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 0.18rem;
+  gap: 2px;
   min-width: 0;
-  min-height: 100%;
 }
 
 .dashboardMobileLedgerRow {
   cursor: pointer;
 }
 
-.dashboardMobileLedgerRow td {
-  transition: background 160ms ease;
-}
-
 .dashboardMobileLedgerRow:hover td {
-  background: var(--dashboard-mobile-chip-hover-bg);
+  background: var(--bg-surface);
 }
 
 .dashboardMobileLedgerRowExpanded td {
-  background: var(--dashboard-mobile-chip-active-bg);
+  background: var(--accent-soft);
 }
 
 .dashboardMobileLedgerSummary {
   display: grid;
-  gap: 0.15rem;
+  gap: 2px;
 }
 
 .dashboardMobileLedgerSummary strong {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .dashboardMobileLedgerSummary span {
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
 }
 
 .dashboardMobileLedgerExpandedRow td {
-  padding: 0.4rem 0.75rem 0.9rem;
+  padding: var(--space-2) var(--space-3) var(--space-3);
   background: transparent;
 }
 
 .dashboardMobileLedgerExpanded {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .dashboardMobileLedgerExpandedItem {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.8rem;
+  gap: var(--space-3);
   align-items: center;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--dashboard-mobile-chip-border);
-  border-radius: 0.95rem;
-  background: var(--dashboard-mobile-chip-bg);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
 }
 
 .dashboardMobileLedgerExpandedItem div {
   display: grid;
-  gap: 0.18rem;
+  gap: 2px;
   min-width: 0;
 }
 
 .dashboardMobileLedgerExpandedItem strong {
-  color: var(--dashboard-mobile-heading);
-  font-size: 0.82rem;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .dashboardMobileLedgerExpandedItem span {
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
 }
 
 .dashboardMobileLedgerItemCell {
@@ -1025,444 +1228,187 @@
   text-overflow: ellipsis;
 }
 
-.dashboardMobileSortBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22rem;
-  padding: 0.24rem 0.5rem;
-  border: 1px solid var(--dashboard-mobile-inline-border);
-  border-radius: 999px;
-  background: var(--dashboard-mobile-inline-bg);
-  color: var(--dashboard-mobile-muted);
-  cursor: pointer;
-}
-
-.dashboardMobileSortArrow {
-  font-size: 0.96rem;
-  line-height: 1;
-  color: rgba(143, 152, 170, 0.62);
-  transition: color 160ms ease, transform 160ms ease;
-}
-
-.dashboardMobileSortArrowActive {
-  color: var(--dashboard-mobile-heading);
-  transform: translateY(-0.01rem);
-}
-
-.dashboardMobileCategoryBtn {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--dashboard-mobile-chip-border);
-  border-radius: 1rem;
-  background: var(--dashboard-mobile-chip-bg);
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  color: var(--dashboard-mobile-heading);
-}
-
-.dashboardMobileCategoryBtnActive {
-  border-color: var(--dashboard-mobile-chip-active-border);
-  background: var(--dashboard-mobile-chip-active-bg);
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
-}
-
-.dashboardMobileCategoryDot {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 999px;
-}
-
-.dashboardMobileCategoryBtn div {
-  display: grid;
-  gap: 0.18rem;
-  min-width: 0;
-}
-
-.dashboardMobileCategoryBtn strong,
-.dashboardMobileCategoryBtn b {
-  color: var(--dashboard-mobile-heading);
-}
-
-.dashboardMobileCategoryBtn span {
-  color: var(--dashboard-mobile-table-text);
-}
-
-.dashboardMobileCategoryBtnActive strong,
-.dashboardMobileCategoryBtnActive b,
-.dashboardMobileCategoryBtnActive span {
-  color: var(--dashboard-mobile-chip-active-color);
-}
-
-.dashboardMobileCategoryBtn b {
-  text-align: right;
-}
-
-.dashboardMobileSegmented {
-  display: inline-flex;
-  gap: 0.35rem;
-  padding: 0.25rem;
-  border-radius: 999px;
-  background: var(--dashboard-mobile-inline-bg);
-}
-
-.dashboardMobileSegmentedBtn {
-  min-width: 2.45rem;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.78rem;
-  padding: 0.38rem 0.7rem;
-  cursor: pointer;
-}
-
-.dashboardMobileSegmentedBtnActive {
-  background: var(--dashboard-mobile-chip-active-bg);
-  color: var(--dashboard-mobile-heading);
-}
-
-.dashboardMobileActivityMeta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin-top: 0.35rem;
-}
-
-.dashboardMobileActivityMeta > div {
-  display: grid;
-  gap: 0.18rem;
-  align-content: start;
-}
-
 .dashboardMobileReceiptLink {
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 0;
   border: none;
   background: transparent;
-  color: var(--dashboard-mobile-link);
-  font-size: 0.78rem;
-  line-height: 1.35;
+  color: var(--accent-primary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
 }
 
+/* Empty State */
 .dashboardMobileEmpty,
 .dashboardMobileEmptyCard {
   text-align: center;
 }
 
 .dashboardMobileEmpty {
-  gap: 0.55rem;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
 }
 
 .dashboardMobileEmpty p,
 .dashboardMobileEmptyCard {
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.45;
 }
 
 .dashboardMobileEmptyIcon {
   display: inline-grid;
   place-items: center;
-  width: 3.4rem;
-  height: 3.4rem;
-  margin: 0 auto 0.45rem;
-  border-radius: 999px;
-  background: var(--dashboard-mobile-chip-active-bg);
-  color: var(--dashboard-mobile-link);
-  font-size: 1.1rem;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: var(--text-lg);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
+/* Thumb-Zone Bottom Nav & FAB */
 .dashboardMobileScanFab {
   position: fixed;
-  left: 50%;
-  bottom: 5.4rem;
-  transform: translateX(-50%);
-  min-width: 11.5rem;
-  min-height: 3.4rem;
-  padding: 0 1.6rem;
+  right: var(--screen-padding-x);
+  bottom: calc(var(--safe-bottom) + 74px);
+  min-height: 48px;
+  padding: 0 20px;
   border: none;
-  border-radius: 999px;
-  background: var(--dashboard-mobile-fab-bg);
-  color: #fff;
-  font-size: 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
   font-weight: 700;
-  box-shadow: var(--dashboard-mobile-fab-shadow);
+  box-shadow: var(--shadow-floating);
   cursor: pointer;
   z-index: 40;
 }
 
+.dashboardMobileScanFab:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+}
+
 .dashboardMobileNav {
   position: fixed;
-  left: 50%;
-  bottom: 1rem;
-  transform: translateX(-50%);
-  width: min(calc(100% - 2rem), 430px);
+  left: var(--screen-padding-x);
+  right: var(--screen-padding-x);
+  bottom: calc(var(--safe-bottom) + 10px);
+  max-width: 430px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  padding: 0.55rem;
-  border: 1px solid var(--dashboard-mobile-nav-border);
-  border-radius: 1.25rem;
-  background: var(--dashboard-mobile-nav-bg);
-  backdrop-filter: blur(16px);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-nav);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-floating);
   z-index: 35;
 }
 
-.dashboardMobileNav button {
-  min-height: 2.8rem;
+.dashboardMobileNav button,
+.dashboardMobileNav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 6px;
   border: none;
-  border-radius: 0.95rem;
+  border-radius: var(--radius-md);
   background: transparent;
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.84rem;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8125rem;
   font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
 .dashboardMobileNavActive {
-  background: var(--dashboard-mobile-nav-active-bg);
-  color: var(--dashboard-mobile-nav-active-color);
+  background: var(--accent-primary) !important;
+  color: var(--accent-ink) !important;
 }
 
+/* Desktop Breakpoint */
 @media (min-width: 1025px) {
   .dashboardMobileShell {
-    padding: 2.4rem 2.5rem 3.4rem;
-    background: var(--dashboard-mobile-shell-desktop-bg);
+    padding: 0 0 var(--space-8);
   }
 
   .dashboardMobileFrame {
-    width: min(1280px, 100%);
-    gap: 1.4rem;
-  }
-
-  .dashboardMobileTopbar {
-    padding-top: 0;
-    margin-bottom: 0.15rem;
-  }
-
-  .dashboardUsageBanner {
-    padding: 1rem 1.15rem;
-    border-radius: 1.5rem;
-  }
-
-  .dashboardMobileKicker {
-    font-size: 0.82rem;
-    letter-spacing: 0.16em;
+    max-width: 1200px;
+    gap: var(--space-6);
   }
 
   .dashboardMobileTopbar h2 {
-    font-size: clamp(2.6rem, 4vw, 3.5rem);
-    letter-spacing: -0.04em;
-  }
-
-  .dashboardMobileAvatar {
-    width: 3.25rem;
-    height: 3.25rem;
-    font-size: 0.92rem;
-    box-shadow: 0 24px 55px rgba(91, 33, 182, 0.35);
+    font-size: var(--text-2xl);
   }
 
   .dashboardDesktopTopAction {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3rem;
-    padding: 0 1.25rem;
-    background: var(--dashboard-mobile-top-action-bg);
-    box-shadow: var(--dashboard-mobile-top-action-shadow);
   }
 
   .dashboardMobileControls {
-    grid-template-columns: minmax(0, 2.2fr) minmax(320px, 0.85fr);
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    gap: 1rem;
+    gap: var(--space-3);
   }
 
-  .dashboardMobileDateCard,
-  .dashboardMobileFilterCard,
-  .dashboardMobilePanel,
-  .dashboardMobileLedger,
-  .dashboardMobileEmpty {
-    border-radius: 1.75rem;
-    border-color: var(--dashboard-mobile-card-border);
-    background: var(--dashboard-mobile-card-bg);
-    box-shadow:
-      var(--dashboard-mobile-card-shadow),
-      inset 0 1px 0 rgba(255, 255, 255, 0.02);
-  }
-
-  .dashboardMobileDateCard,
-  .dashboardMobileFilterCard {
-    min-height: 100%;
-    padding: 1rem 1.15rem;
-  }
-
-  .dashboardMobileDateCard label,
-  .dashboardMobileFilterCard label {
-    font-size: 0.76rem;
-  }
-
-  .dashboardMobileDateCard .dashboardDateValue {
-    font-size: 1.02rem;
-  }
-
-  .dashboardMobileDateCard input,
-  .dashboardMobileSelect {
-    font-size: 1.02rem;
+  .dashboardMobileDateRow,
+  .dashboardMobileControls > .dashboardMobileFilterCard:last-child {
+    grid-column: auto;
   }
 
   .dashboardMobileSummary {
-    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.8fr);
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
     align-items: stretch;
-    gap: 1.6rem;
-    padding: 1.7rem 1.8rem;
-    border-radius: 2rem;
-    background: var(--dashboard-mobile-summary-bg);
-    box-shadow: var(--dashboard-mobile-summary-shadow);
-  }
-
-  .dashboardMobileSummaryMain {
-    gap: 1.25rem;
-  }
-
-  .dashboardMobileSummarySide {
-    align-content: space-between;
-    gap: 1.1rem;
-  }
-
-  .dashboardMobileSummaryHead strong {
-    font-size: clamp(2.8rem, 4.8vw, 3.8rem);
-    letter-spacing: -0.05em;
-  }
-
-  .dashboardMobileSummaryHead p {
-    max-width: 38rem;
-    font-size: 0.98rem;
-  }
-
-  .dashboardMobileSummaryPills {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-
-  .dashboardMobileSummaryPill {
-    padding: 0.95rem 1rem;
-    border: 1px solid var(--dashboard-mobile-summary-pill-border);
-    background: var(--dashboard-mobile-summary-pill-bg);
-    backdrop-filter: blur(12px);
-  }
-
-  .dashboardMobileSummaryPill strong {
-    font-size: 1.08rem;
+    gap: var(--space-6);
+    padding: var(--space-6);
   }
 
   .dashboardMobileSummaryFoot {
-    min-height: 100%;
+    grid-template-columns: 1fr;
     align-content: start;
-    gap: 0.45rem;
-    padding: 1.1rem 1.15rem;
-    border: 1px solid var(--dashboard-mobile-summary-foot-border);
-    border-radius: 1.2rem;
-    background: var(--dashboard-mobile-summary-foot-bg);
-    backdrop-filter: blur(14px);
-  }
-
-  .dashboardMobileSummaryFoot span {
-    font-size: 0.88rem;
-    line-height: 1.5;
   }
 
   .dashboardMobileSummaryActions {
     grid-template-columns: 1fr;
-    gap: 0.8rem;
-  }
-
-  .dashboardMobileActionBtn {
-    min-height: 3.15rem;
-    font-size: 0.95rem;
   }
 
   .dashboardMobilePanels {
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     align-items: start;
-    gap: 1.25rem;
+    gap: var(--space-4);
   }
 
   .dashboardMobilePanel,
   .dashboardMobileLedger,
   .dashboardMobileEmpty {
-    padding: 1.4rem;
-  }
-
-  .dashboardMobilePanelHead h3,
-  .dashboardMobileEmpty h3 {
-    font-size: 1.28rem;
-    letter-spacing: -0.03em;
-  }
-
-  .dashboardMobileLedger {
-    padding-bottom: 1.45rem;
-  }
-
-  .dashboardMobileCategoryList {
-    gap: 0.82rem;
-  }
-
-  .dashboardMobileCompare {
-    gap: 1rem;
-  }
-
-  .dashboardMobileCompareSubtitle {
-    font-size: 0.86rem;
-  }
-
-  .dashboardMobileCompareTable {
-    border-radius: 1.15rem;
+    padding: var(--space-6);
   }
 
   .dashboardMobileLedgerTable {
     max-height: 27rem;
-    border-radius: 1.15rem;
-  }
-
-  .dashboardMobileCompareTable th,
-  .dashboardMobileCompareTable td {
-    padding: 0.9rem 1rem;
-    font-size: 0.84rem;
-  }
-
-  .dashboardMobileLedgerTable th,
-  .dashboardMobileLedgerTable td {
-    padding: 0.9rem 1rem;
-    font-size: 0.84rem;
-  }
-
-  .dashboardMobileLedgerItemCell {
-    max-width: 20rem;
-  }
-
-  .dashboardMobileCategoryListScrollable {
-    max-height: 27rem;
-    padding-right: 0.3rem;
-  }
-
-  .dashboardMobileCategoryBtn {
-    padding: 0.95rem 1rem;
-    border-radius: 1.15rem;
-  }
-
-  .dashboardMobileCategoryBtn:hover {
-    border-color: var(--dashboard-mobile-chip-active-border);
-    background: var(--dashboard-mobile-chip-hover-bg);
-  }
-
-  .dashboardMobileReceiptLink {
-    margin-top: 0;
   }
 
   .dashboardMobileScanFab,
@@ -1471,51 +1417,219 @@
   }
 }
 
+/* Mobile Card Transformations (Zero Wide Tables at 390x844) */
 @media (max-width: 640px) {
-  .dashboardMobileShell {
-    padding-bottom: 7rem;
+  .dashboardMobileCompareTable {
+    overflow: visible;
+    border: none;
+    background: transparent;
   }
 
-  .dashboardMobileFrame {
-    width: 100%;
+  .dashboardMobileCompareTable table {
+    min-width: 0;
+    display: block;
   }
 
-  .dashboardUsageBanner {
-    align-items: flex-start;
-    padding: 0.9rem 0.95rem;
+  .dashboardMobileCompareTable thead {
+    display: none;
   }
 
-  .dashboardMobileSummaryPills,
-  .dashboardMobileActivityMeta {
-    grid-template-columns: 1fr;
+  .dashboardMobileCompareTable tbody {
+    display: grid;
+    gap: var(--space-2);
   }
 
-  .dashboardMobileDateRow {
-    grid-template-columns: 1fr;
+  .dashboardMobileCompareTable tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cat cat pct"
+      "curr prev delta";
+    gap: 6px 12px;
+    padding: var(--space-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-subtle);
   }
 
-  .dashboardMobileSummaryRow {
-    grid-template-columns: 1fr;
+  .dashboardMobileCompareTable tbody tr.comparisonTotalRow {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
   }
 
-  .dashboardMobileCategoryBtn {
-    grid-template-columns: 1fr;
-    text-align: left;
+  .dashboardMobileCompareTable tbody tr.comparisonTotalRow td {
+    background: transparent;
   }
 
-  .dashboardMobileCategoryBtn b,
-  .dashboardMobileReceiptLink {
+  .dashboardMobileCompareTable td {
+    display: block;
+    padding: 0;
+    border: none;
+    font-size: var(--text-sm);
+  }
+
+  .dashboardMobileCompareTable td:nth-child(1) {
+    grid-area: cat;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: left !important;
+  }
+
+  .dashboardMobileCompareTable td:nth-child(2) {
+    grid-area: curr;
+    text-align: left !important;
+    font-weight: 600;
+  }
+
+  .dashboardMobileCompareTable td:nth-child(3) {
+    grid-area: prev;
+    text-align: left !important;
+    color: var(--text-secondary);
+  }
+
+  .dashboardMobileCompareTable td:nth-child(2)::before,
+  .dashboardMobileCompareTable td:nth-child(3)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    margin-bottom: 2px;
+  }
+
+  .dashboardMobileCompareTable td:nth-child(4) {
+    grid-area: delta;
+    align-self: end;
+    text-align: right !important;
+    font-size: var(--text-xs);
+  }
+
+  .dashboardMobileCompareTable td:nth-child(5) {
+    grid-area: pct;
+    align-self: start;
+    text-align: right !important;
+    font-size: var(--text-xs);
+  }
+
+  /* Expense Ledger: Clean Filter/Sort Controls + Stacked Tappable Rows */
+  .dashboardMobileLedgerActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .dashboardMobileLedgerFilter {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .dashboardMobileSortGroup {
     justify-self: start;
-    text-align: left;
   }
 
-  .dashboardMobileNav {
-    width: calc(100% - 1rem);
-    bottom: 0.5rem;
+  .dashboardMobileSortBtn {
+    justify-self: end;
   }
 
-  .dashboardMobileScanFab {
-    bottom: 5rem;
-    min-width: 10.5rem;
+  .dashboardMobileLedgerTable {
+    max-height: none;
+    overflow: visible;
+    border: none;
+    background: transparent;
+  }
+
+  .dashboardMobileLedgerTable table {
+    min-width: 0;
+    display: block;
+  }
+
+  .dashboardMobileLedgerTable thead {
+    display: none;
+  }
+
+  .dashboardMobileLedgerTable tbody {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "store price"
+      "item date"
+      "cat cat";
+    gap: 4px 12px;
+    padding: var(--space-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface-subtle);
+    align-items: baseline;
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRowExpanded {
+    border-color: var(--accent-primary);
+    background: var(--accent-soft);
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow:hover td,
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRowExpanded td {
+    background: transparent;
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow td {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow td:nth-child(1) {
+    grid-area: date;
+    text-align: right;
+    color: var(--text-tertiary);
+    font-size: var(--text-xs);
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow td:nth-child(2) {
+    grid-area: store;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow td:nth-child(3) {
+    grid-area: item;
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow td:nth-child(4) {
+    grid-area: cat;
+    color: var(--text-tertiary);
+    font-size: var(--text-xs);
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerRow td:nth-child(5) {
+    grid-area: price;
+    text-align: right;
+    font-weight: 700;
+    font-size: var(--text-base);
+    color: var(--text-primary);
+  }
+
+  .dashboardMobileLedgerItemCell {
+    max-width: 100%;
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerExpandedRow {
+    display: block;
+    margin-top: -2px;
+  }
+
+  .dashboardMobileLedgerTable tr.dashboardMobileLedgerExpandedRow td {
+    display: block;
+    padding: 4px 0 var(--space-2);
+    border: none;
   }
 }

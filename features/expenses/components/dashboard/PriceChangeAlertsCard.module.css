@@ -1,97 +1,103 @@
 .priceAlertsCard {
-  margin: 1.1rem 0;
-  padding: 1.25rem;
-  border: 1px solid var(--dashboard-surface-border);
-  border-radius: 0.75rem;
-  background: var(--dashboard-card-bg);
-  box-shadow: var(--dashboard-card-shadow);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
 }
 
 .priceAlertsHead {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.9rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
 }
 
 .priceAlertsKicker {
   display: block;
-  color: var(--dashboard-muted);
-  font-size: 0.72rem;
-  font-weight: 700;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .priceAlertsHead h3 {
-  margin: 0.15rem 0 0;
-  color: var(--dashboard-title);
-  font-size: 1rem;
+  margin: 2px 0 0;
+  color: var(--text-primary);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .priceAlertsHead > span {
   display: inline-flex;
-  min-width: 1.9rem;
-  min-height: 1.9rem;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 var(--space-2);
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--dashboard-rank-border);
-  border-radius: 999px;
-  background: var(--dashboard-rank-bg);
-  color: var(--dashboard-title);
-  font-size: 0.82rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .priceAlertsList {
   display: grid;
-  gap: 0.6rem;
+  gap: var(--space-2);
 }
 
 .priceAlertItem {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.9rem;
+  gap: var(--space-3);
   align-items: center;
-  padding: 0.8rem;
-  border: 1px solid var(--dashboard-rank-border);
-  border-radius: 0.65rem;
-  background: var(--dashboard-rank-bg);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+}
+
+.priceAlertItem > div:first-child {
+  min-width: 0;
 }
 
 .priceAlertItem strong,
 .priceAlertValues strong {
-  color: var(--dashboard-title);
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .priceAlertItem span,
 .priceAlertValues span,
 .priceAlertValues small {
   display: block;
-  color: var(--dashboard-muted);
-  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
   line-height: 1.35;
+  font-variant-numeric: tabular-nums;
 }
 
 .priceAlertValues {
   text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.priceAlertValues strong {
+  font-weight: 700;
 }
 
 .priceAlertItemUp .priceAlertValues strong {
-  color: #f0899c;
+  color: var(--status-danger);
 }
 
 .priceAlertItemDown .priceAlertValues strong {
-  color: #78d8b1;
-}
-
-@media (max-width: 640px) {
-  .priceAlertItem {
-    grid-template-columns: 1fr;
-  }
-
-  .priceAlertValues {
-    text-align: left;
-  }
+  color: var(--status-success);
 }

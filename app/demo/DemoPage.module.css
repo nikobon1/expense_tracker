@@ -1,152 +1,165 @@
 .demoPage {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-4);
+  padding-bottom: calc(var(--safe-bottom) + 92px);
 }
 
 .demoHero {
   display: grid;
-  gap: 1rem;
-  padding: 1.2rem;
-  border: 1px solid var(--border-color);
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 30%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 249, 252, 0.96));
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
 }
 
 .demoHeroAlert {
+  display: block;
   margin-bottom: 0;
+}
+
+.demoHeroAlert strong {
+  white-space: nowrap;
 }
 
 .demoHeroCopy {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-3);
 }
 
 .demoHeroKicker {
   display: inline-block;
-  margin-bottom: 0.65rem;
+  margin-bottom: var(--space-1);
   color: var(--accent-primary);
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .demoHeroCopy h1 {
-  margin: 0 0 0.6rem;
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  line-height: 1.02;
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.375rem, 4.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
 }
 
 .demoHeroCopy p {
   margin: 0;
-  max-width: 56rem;
+  max-width: 52rem;
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 .demoHeroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--space-2);
 }
 
 .demoScenarioBlock {
   display: grid;
-  gap: 0.75rem;
-  padding: 1rem 1.05rem;
-  border: 1px solid var(--border-color);
-  border-radius: 1.2rem;
-  background: rgba(255, 255, 255, 0.66);
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-subtle);
 }
 
 .demoScenarioBlock h2 {
-  margin: 0 0 0.3rem;
-  font-size: 1.05rem;
+  margin: 0 0 2px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .demoScenarioBlock p {
   margin: 0;
   color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.4;
 }
 
 .segmented {
   display: inline-flex;
-  gap: 0.35rem;
-  padding: 0.25rem;
-  border-radius: 999px;
-  background: var(--dashboard-mobile-inline-bg);
+  gap: var(--space-1);
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
 }
 
 .demoScenarioTabs {
   flex-wrap: wrap;
+  border-radius: var(--radius-lg);
 }
 
 .segmentedBtn {
-  min-width: 2.45rem;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--dashboard-mobile-muted);
-  font-size: 0.78rem;
-  padding: 0.38rem 0.7rem;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 0 var(--space-3);
   cursor: pointer;
 }
 
 .segmentedBtnActive {
-  background: var(--dashboard-mobile-chip-active-bg);
-  color: var(--dashboard-mobile-heading);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
 }
 
 .demoQuickNotes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: var(--space-3);
 }
 
 .demoNoteCard {
-  padding: 1rem 1.05rem;
-  border: 1px solid var(--border-color);
-  border-radius: 1.2rem;
-  background: var(--bg-card);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
 }
 
 .demoNoteCard strong {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
 }
 
 .demoNoteCard p {
   margin: 0;
   color: var(--text-secondary);
-  line-height: 1.55;
-}
-
-:global(:root[data-theme='dark']) .demoHero {
-  border-color: #2d3040;
-  background:
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.28), transparent 30%),
-    linear-gradient(180deg, rgba(19, 21, 31, 0.98), rgba(12, 14, 22, 0.98));
-}
-
-:global(:root[data-theme='dark']) .demoScenarioBlock {
-  border-color: #2d3040;
-  background: rgba(19, 21, 31, 0.88);
-}
-
-:global(:root[data-theme='dark']) .demoNoteCard {
-  border-color: #2d3040;
-  background: #141722;
+  font-size: var(--text-xs);
+  line-height: 1.45;
 }
 
 @media (max-width: 1024px) {
   .demoQuickNotes {
     grid-template-columns: 1fr;
   }
+}
 
-  .demoHero {
-    padding: 1rem;
+@media (max-width: 640px) {
+  .demoHeroCopy p {
+    display: none;
+  }
+
+  .demoHeroActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .demoQuickNotes {
+    display: none;
   }
 }

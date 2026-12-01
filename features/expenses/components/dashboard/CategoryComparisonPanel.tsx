@@ -123,14 +123,15 @@ export default function CategoryComparisonPanel({
                               formatter={(value, name) => [formatCurrency(Number(value)), name]}
                               labelFormatter={(label) => `Категория: ${label}`}
                               contentStyle={{
-                                background: "#12151f",
-                                border: "1px solid rgba(148, 163, 184, 0.16)",
+                                background: "var(--bg-surface)",
+                                border: "1px solid var(--border-strong)",
                                 borderRadius: 12,
-                                color: "#f8fafc",
+                                color: "var(--text-primary)",
+                                fontVariantNumeric: "tabular-nums",
                               }}
                             />
-                            <Bar dataKey="current" name={comparisonLeftLabel} fill="#a855f7" radius={[5, 5, 0, 0]} maxBarSize={34} />
-                            <Bar dataKey="previous" name={comparisonRightLabel} fill="#94a3b8" radius={[5, 5, 0, 0]} maxBarSize={34} />
+                            <Bar dataKey="current" name={comparisonLeftLabel} fill="var(--accent-primary)" radius={[5, 5, 0, 0]} maxBarSize={34} />
+                            <Bar dataKey="previous" name={comparisonRightLabel} fill="var(--text-tertiary)" radius={[5, 5, 0, 0]} maxBarSize={34} />
                           </BarChart>
                         </ResponsiveContainer>
                       </div>
@@ -163,8 +164,8 @@ export default function CategoryComparisonPanel({
                               className={row.category === "Итого" ? styles.comparisonTotalRow : undefined}
                             >
                               <td>{row.category}</td>
-                              <td style={{ textAlign: "right" }}>{formatCurrency(row.currentTotal)}</td>
-                              <td style={{ textAlign: "right" }}>{formatCurrency(row.previousTotal)}</td>
+                              <td style={{ textAlign: "right" }} data-label={comparisonLeftLabel}>{formatCurrency(row.currentTotal)}</td>
+                              <td style={{ textAlign: "right" }} data-label={comparisonRightLabel}>{formatCurrency(row.previousTotal)}</td>
                               <td style={{ textAlign: "right" }} className={deltaClass}>
                                 {row.delta > 0 ? "↑ " : row.delta < 0 ? "↓ " : ""}
                                 {formatCurrency(Math.abs(row.delta))}

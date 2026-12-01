@@ -1,23 +1,28 @@
 .signOutBtn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
   color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .signOutBtn:hover {
-  border-color: var(--accent-primary);
-  background: var(--bg-secondary);
+  border-color: var(--border-strong);
+  background: var(--bg-surface-subtle);
 }
 
 .userEmail {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
+  font-weight: 500;
   color: var(--text-secondary);
   max-width: 150px;
   overflow: hidden;
@@ -26,5 +31,11 @@
 }
 
 .signOutText {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  .userEmail {
+    display: none;
+  }
 }

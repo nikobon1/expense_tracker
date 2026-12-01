@@ -1,36 +1,38 @@
 .categoryManager {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .categoryManagerList {
   display: grid;
-  gap: 0.55rem;
+  gap: var(--space-2);
 }
 
 .categoryManagerListHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-3);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 .categoryManagerChips {
   display: grid;
-  gap: 0.45rem;
+  gap: var(--space-2);
 }
 
 .categoryManagerChip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--border-color);
-  border-radius: 0.8rem;
-  background: var(--bg-secondary);
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
 }
 
 .categoryManagerChip span {
@@ -38,16 +40,26 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
 }
 
 .categoryManagerDelete {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
   border: none;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--error);
+  color: var(--status-danger);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-family: inherit;
+  font-size: var(--text-xs);
   font-weight: 600;
+  flex-shrink: 0;
+}
+
+.categoryManagerDelete:hover:not(:disabled) {
+  background: var(--status-danger-soft);
 }
 
 .categoryManagerDelete:disabled {
@@ -58,12 +70,12 @@
 .categoryManagerEmpty {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
 }
 
 .categoryManagerForm {
   display: grid;
-  gap: 0.55rem;
+  gap: var(--space-2);
 }
 
 .categoryManagerInput {
@@ -72,19 +84,20 @@
 
 .categoryManagerActions {
   display: flex;
-  gap: 0.5rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .categoryManagerFeedback {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .categoryManagerFeedbackSuccess {
-  color: var(--success);
+  color: var(--status-success);
 }
 
 .categoryManagerFeedbackError {
-  color: var(--error);
+  color: var(--status-danger);
 }

@@ -1,72 +1,79 @@
 .receiptEditorOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(7, 13, 23, 0.72);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem;
+  padding: var(--space-4);
   z-index: 1200;
 }
 
 .receiptEditorModal {
-  width: min(980px, 100%);
-  max-height: calc(100vh - 2.5rem);
+  width: min(920px, 100%);
+  max-height: calc(100dvh - 2rem);
   overflow: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  padding: 1rem;
-  box-shadow: var(--shadow);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-floating);
 }
 
 .receiptEditorHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .receiptEditorHeader h3 {
   margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .receiptEditorLoading {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem;
+  gap: var(--space-3);
+  padding: var(--space-4);
   color: var(--text-secondary);
 }
 
 .receiptEditorCompare {
-  border: 1px solid var(--dashboard-surface-border);
-  border-radius: var(--radius);
-  padding: 0.75rem;
-  margin-bottom: 1rem;
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  background: var(--bg-surface-subtle);
 }
 
 .receiptEditorCompareHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-3);
   flex-wrap: wrap;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .receiptEditorCompareHead h4 {
   margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .receiptEditorImageWrap {
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   overflow: hidden;
   width: min(360px, 100%);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .receiptEditorImage {
@@ -77,29 +84,31 @@
 
 .receiptEditorSummary {
   display: grid;
-  gap: 0.65rem;
+  gap: var(--space-3);
 }
 
 .receiptEditorSummary ul {
   margin: 0;
-  padding-left: 1rem;
+  padding-left: var(--space-4);
   display: grid;
-  gap: 0.35rem;
-  color: var(--dashboard-body);
-  font-size: 0.9rem;
+  gap: var(--space-1);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
 }
 
 .receiptEditorSummary p {
   margin: 0;
-  color: var(--dashboard-body);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
 }
 
 .receiptEditorSummaryTotals {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--space-3);
   flex-wrap: wrap;
-  color: var(--dashboard-body);
-  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .receiptEditorCommentField {
@@ -107,44 +116,138 @@
 }
 
 .receiptEditorCommentInput {
-  min-height: 5.75rem;
+  min-height: 5.5rem;
   resize: vertical;
   font: inherit;
+  font-size: var(--text-base);
 }
 
 .receiptEditorItemsHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
   flex-wrap: wrap;
 }
 
 .receiptEditorItemsHead h4 {
   margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .receiptEditorHeadActions {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .receiptEditorActions {
   display: flex;
   justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 @media (max-width: 1024px) {
   .receiptEditorOverlay {
-    padding: 0.75rem;
+    padding: var(--space-3);
   }
 
   .receiptEditorModal {
-    max-height: calc(100vh - 1.5rem);
+    padding: var(--space-4);
+    max-height: calc(100dvh - 1.5rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .receiptEditorOverlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .receiptEditorModal {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: none;
+    padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--safe-bottom));
+  }
+
+  .receiptEditorModal :global(.table-container) {
+    overflow: visible;
+  }
+
+  .receiptEditorModal :global(table) {
+    display: block;
+    width: 100%;
+  }
+
+  .receiptEditorModal :global(thead) {
+    display: none;
+  }
+
+  .receiptEditorModal :global(tbody) {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .receiptEditorModal :global(tbody tr) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
+    grid-template-areas:
+      "name name del"
+      "price cat cat";
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--bg-surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    align-items: center;
+  }
+
+  .receiptEditorModal :global(tbody td) {
+    display: block;
+    padding: 0;
+    border: none;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .receiptEditorModal :global(tbody td:nth-child(1)) {
+    grid-area: name;
+  }
+
+  .receiptEditorModal :global(tbody td:nth-child(2)) {
+    grid-area: price;
+  }
+
+  .receiptEditorModal :global(tbody td:nth-child(3)) {
+    grid-area: cat;
+  }
+
+  .receiptEditorModal :global(tbody td:nth-child(4)) {
+    grid-area: del;
+    width: auto;
+    justify-self: end;
+  }
+
+  .receiptEditorModal :global(tbody td input),
+  .receiptEditorModal :global(tbody td select) {
+    background: var(--bg-surface);
+  }
+
+  .receiptEditorActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+
+  .receiptEditorActions :global(.btn-primary) {
+    grid-column: 1 / -1;
+    order: -1;
   }
 }
