@@ -62,21 +62,6 @@ function normalizeReceiptComment(comment: string | null | undefined): string | n
   return normalized || null;
 }
 
-function normalizeTelegramDraft<T extends ReceiptData>(receipt: T): T {
-  const normalizedPurchaseDate =
-    normalizePurchaseDate(receipt.purchase_date) || String(receipt.purchase_date ?? "").trim();
-  const normalizedStoreName = normalizeStoreName(receipt.store_name ?? "");
-
-  return {
-    ...receipt,
-    store_name: normalizedStoreName,
-    purchase_date: normalizedPurchaseDate,
-    currency: normalizeCurrencyCode(receipt.currency ?? DEFAULT_CURRENCY),
-    items: normalizeReceiptItems(normalizedStoreName, Array.isArray(receipt.items) ? receipt.items : []),
-    comment: normalizeReceiptComment(receipt.comment),
-  };
-}
-
 export async function saveReceiptToDb(payload: {
   store_name: string;
   purchase_date: string;
@@ -84,10 +69,9 @@ export async function saveReceiptToDb(payload: {
   currency?: string | null;
   comment?: string | null;
   source?: string;
-  telegram_file_id?: string | null;
   userId?: number | null;
 }): Promise<{ receiptId: number; totalAmount: number }> {
-  const { store_name, purchase_date, items, currency, comment, source, telegram_file_id, userId } = payload;
+  const { store_name, purchase_date, items, currency, comment, source, userId } = payload;
   const normalizedStoreName = normalizeStoreName(store_name);
   const normalizedItems = normalizeReceiptItems(normalizedStoreName, items);
   const normalizedCurrency = normalizeCurrencyCode(currency ?? DEFAULT_CURRENCY);
@@ -105,8 +89,8 @@ export async function saveReceiptToDb(payload: {
   const [receiptResult] = (await sql.transaction((tx) => [
     tx`
       WITH inserted_receipt AS (
-        INSERT INTO receipts (store_name, purchase_date, total_amount, currency, comment, source, telegram_file_id, user_id)
-        VALUES (${normalizedStoreName}, ${purchase_date}, ${totalAmount}, ${normalizedCurrency}, ${normalizedComment}, ${source ?? null}, ${telegram_file_id ?? null}, ${userId ?? null})
+        INSERT INTO receipts (store_name, purchase_date, total_amount, currency, comment, source, user_id)
+        VALUES (${normalizedStoreName}, ${purchase_date}, ${totalAmount}, ${normalizedCurrency}, ${normalizedComment}, ${source ?? null}, ${userId ?? null})
         RETURNING id
       ),
       inserted_items AS (
@@ -133,19 +117,19 @@ export async function saveReceiptToDb(payload: {
 export async function getReceiptById(
   receiptId: number,
   options?: { userId?: number | null }
-): Promise<(ReceiptData & { id: number; total_amount: number; source: string | null; telegram_file_id: string | null }) | null> {
+): Promise<(ReceiptData & { id: number; total_amount: number; source: string | null }) | null> {
   const sql = getDb();
   const userId = options?.userId;
 
   const receiptRows = (userId == null
     ? await sql`
-        SELECT id, store_name, purchase_date, total_amount, currency, comment, source, telegram_file_id
+        SELECT id, store_name, purchase_date, total_amount, currency, comment, source
         FROM receipts
         WHERE id = ${receiptId}
         LIMIT 1
       `
     : await sql`
-        SELECT id, store_name, purchase_date, total_amount, currency, comment, source, telegram_file_id
+        SELECT id, store_name, purchase_date, total_amount, currency, comment, source
         FROM receipts
         WHERE id = ${receiptId}
           AND user_id = ${userId}
@@ -158,7 +142,6 @@ export async function getReceiptById(
     currency: string | null;
     comment: string | null;
     source: string | null;
-    telegram_file_id: string | null;
   }>;
 
   const receipt = receiptRows[0];
@@ -185,7 +168,6 @@ export async function getReceiptById(
     currency: normalizeCurrencyCode(receipt.currency ?? DEFAULT_CURRENCY),
     comment: normalizeReceiptComment(receipt.comment),
     source: receipt.source ?? null,
-    telegram_file_id: receipt.telegram_file_id ?? null,
     items: itemRows.map((item) => ({
       name: item.name ?? "",
       price: Number(item.price ?? 0),
@@ -299,70 +281,6 @@ export async function deleteReceiptFromDb(receiptId: number, options?: { userId?
   if (!deletedReceiptRows[0]?.id) {
     throw new Error("Receipt not found");
   }
-}
-
-export async function claimTelegramUpdate(updateId: number): Promise<boolean> {
-  const sql = getDb();
-
-  const result = (await sql`
-    INSERT INTO telegram_processed_updates (update_id)
-    VALUES (${updateId})
-    ON CONFLICT (update_id) DO NOTHING
-    RETURNING update_id
-  `) as Array<{ update_id: number | string }>;
-
-  return result.length > 0;
-}
-
-export async function saveTelegramDraft(
-  chatId: number,
-  userId: number | null,
-  receipt: ReceiptData,
-  options?: { telegram_file_id?: string | null }
-): Promise<void> {
-  const sql = getDb();
-  const receiptWithMeta = receipt as ReceiptData & { _telegram_file_id?: string | null };
-  if (options?.telegram_file_id !== undefined) {
-    receiptWithMeta._telegram_file_id = options.telegram_file_id;
-  }
-  const payloadText = JSON.stringify(normalizeTelegramDraft(receiptWithMeta));
-
-  await sql`
-    INSERT INTO telegram_receipt_drafts (chat_id, user_id, payload_text)
-    VALUES (${chatId}, ${userId}, ${payloadText})
-    ON CONFLICT (chat_id) DO UPDATE SET
-      user_id = EXCLUDED.user_id,
-      payload_text = EXCLUDED.payload_text,
-      updated_at = CURRENT_TIMESTAMP
-  `;
-}
-
-export async function getTelegramDraft(chatId: number): Promise<ReceiptData | null> {
-  const sql = getDb();
-
-  const rows = (await sql`
-    SELECT payload_text
-    FROM telegram_receipt_drafts
-    WHERE chat_id = ${chatId}
-    LIMIT 1
-  `) as Array<{ payload_text: string }>;
-
-  if (!rows[0]?.payload_text) return null;
-
-  try {
-    return normalizeTelegramDraft(JSON.parse(rows[0].payload_text) as ReceiptData);
-  } catch {
-    return null;
-  }
-}
-
-export async function deleteTelegramDraft(chatId: number): Promise<void> {
-  const sql = getDb();
-
-  await sql`
-    DELETE FROM telegram_receipt_drafts
-    WHERE chat_id = ${chatId}
-  `;
 }
 
 export async function saveReceiptAnalyzeLog(payload: {

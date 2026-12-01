@@ -19,7 +19,7 @@ import {
 import CategoryManager from "@/features/expenses/components/CategoryManager";
 import { CHART_COLORS } from "@/features/expenses/constants";
 import type { AddCategoryResult, DeleteCategoryResult } from "@/features/expenses/hooks/useCategoryOptions";
-import { analyzeReceipt, deleteReceipt, getReceipt, getReceiptImageFromTelegram, updateReceipt } from "@/lib/api";
+import { analyzeReceipt, deleteReceipt, getReceipt, updateReceipt } from "@/lib/api";
 import type { AnalyzeUsage } from "@/lib/account-api";
 import { formatCurrencyAmount } from "@/lib/currency";
 import { buildCategoryData, buildDailyData, buildSubcategoryData } from "@/features/expenses/utils";
@@ -102,7 +102,6 @@ type EditableReceipt = {
   items: ReceiptItem[];
   comment: string;
   source?: string | null;
-  telegram_file_id?: string | null;
 };
 
 type ComparisonSummary = {
@@ -1498,7 +1497,6 @@ export default function DashboardTab({
         items: sanitizeItems(receipt.items),
         comment: receipt.comment ?? "",
         source: receipt.source ?? null,
-        telegram_file_id: receipt.telegram_file_id ?? null,
       });
     } catch (error) {
       setEditorError(error instanceof Error ? error.message : "Не удалось загрузить чек");
@@ -1606,24 +1604,6 @@ export default function DashboardTab({
       setComparisonData(analyzed);
     } catch (error) {
       setEditorError(error instanceof Error ? error.message : "Не удалось сравнить с фото");
-    } finally {
-      setIsComparing(false);
-    }
-  };
-
-  const handleCompareTelegramImage = async () => {
-    if (!editorReceipt || !editorReceipt.telegram_file_id) return;
-
-    setEditorError(null);
-    setIsComparing(true);
-
-    try {
-      const imageDataUrl = await getReceiptImageFromTelegram(editorReceipt.id);
-      setComparisonImage(imageDataUrl);
-      const analyzed = await analyzeReceipt(imageDataUrl);
-      setComparisonData(analyzed);
-    } catch (error) {
-      setEditorError(error instanceof Error ? error.message : "Не удалось сравнить с фото из Telegram");
     } finally {
       setIsComparing(false);
     }
@@ -3535,16 +3515,6 @@ export default function DashboardTab({
                       >
                         {isComparing ? "Сравниваем..." : "Загрузить фото для сравнения"}
                       </button>
-                      {editorReceipt.source === "telegram" && editorReceipt.telegram_file_id && (
-                        <button
-                          type="button"
-                          className="btn btn-secondary"
-                          onClick={() => void handleCompareTelegramImage()}
-                          disabled={isComparing}
-                        >
-                          {isComparing ? "Сравниваем..." : "Подтянуть фото из Telegram"}
-                        </button>
-                      )}
                     </div>
                   </div>
 

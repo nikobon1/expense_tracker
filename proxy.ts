@@ -13,10 +13,9 @@ export async function proxy(request: NextRequest) {
     const isDemoPage = pathname === "/demo";
     const isAuthRoute = pathname.startsWith("/api/auth");
     const isPublicHealthRoute = pathname.startsWith("/api/health");
-    const isTelegramWebhookRoute = pathname.startsWith("/api/telegram/webhook");
 
-    // Allow auth and bot/health routes without session
-    if (isAuthRoute || isPublicHealthRoute || isTelegramWebhookRoute || isDemoPage) {
+    // Allow auth and health/demo routes without session
+    if (isAuthRoute || isPublicHealthRoute || isDemoPage) {
         return NextResponse.next();
     }
 

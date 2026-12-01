@@ -4,10 +4,10 @@
 
 Источники:
 - `SESSION_HANDOFF_2026-02-27.md`
-- `vercel-app/SESSION_HANDOFF.md`
-- `vercel-app/SESSION_HANDOFF_2026-02-27.md`
-- `vercel-app/SESSION_HANDOFF_2026-02-28.md`
-- `vercel-app/SESSION_HANDOFF_2026-03-18.md`
+- `vercel-app/docs/handoffs/SESSION_HANDOFF.md`
+- `vercel-app/docs/handoffs/SESSION_HANDOFF_2026-02-27.md`
+- `vercel-app/docs/handoffs/SESSION_HANDOFF_2026-02-28.md`
+- `vercel-app/docs/handoffs/SESSION_HANDOFF_2026-03-18.md`
 - текущие изменения в web dashboard, сделанные 21-22 марта 2026
 
 ## 1. Веб-приложение
