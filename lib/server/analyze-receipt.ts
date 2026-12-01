@@ -125,7 +125,12 @@ async function withAnalyzeRetries<T>(
     try {
       return await action();
     } catch (error) {
-      if (!isAnalyzeProviderError(error) || error.provider !== options.provider || !isRetryableAnalyzeStatus(error.status) || attempt >= maxAttempts) {
+      if (
+        !isAnalyzeProviderError(error) ||
+        error.provider !== options.provider ||
+        !isRetryableAnalyzeStatus(error.status) ||
+        attempt >= maxAttempts
+      ) {
         throw error;
       }
 
@@ -327,6 +332,42 @@ function sanitizeAnalyzedReceipt(receipt: ReceiptData): ReceiptData {
   };
 }
 
+async function parseAndLogAnalyzedReceipt(params: {
+  rawText: string;
+  provider: UsagePayload["provider"];
+  model: UsagePayload["model"];
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  userId?: number | null;
+}): Promise<ReceiptData> {
+  let rawReceipt: unknown;
+  try {
+    rawReceipt = JSON.parse(extractJson(params.rawText));
+  } catch {
+    throw new Error("AI returned invalid receipt JSON");
+  }
+
+  if (!rawReceipt || typeof rawReceipt !== "object") {
+    throw new Error("AI returned invalid receipt JSON");
+  }
+
+  const parsed = sanitizeAnalyzedReceipt(rawReceipt as ReceiptData);
+
+  await logAnalyzeUsage(
+    {
+      provider: params.provider,
+      model: params.model,
+      inputTokens: Number.isFinite(params.inputTokens) ? params.inputTokens : 0,
+      outputTokens: Number.isFinite(params.outputTokens) ? params.outputTokens : 0,
+      totalTokens: Number.isFinite(params.totalTokens) ? params.totalTokens : 0,
+    },
+    { storeName: parsed.store_name, userId: params.userId ?? null }
+  );
+
+  return parsed;
+}
+
 async function analyzeWithOpenAI(params: {
   apiKey: string;
   mimeType: string;
@@ -337,8 +378,9 @@ async function analyzeWithOpenAI(params: {
 
   return withAnalyzeRetries(
     async () => {
+      let response;
       try {
-        const response = await openai.responses.create({
+        response = await openai.responses.create({
           model: OPENAI_RECEIPT_MODEL,
           input: [
             {
@@ -355,26 +397,6 @@ async function analyzeWithOpenAI(params: {
           ],
           max_output_tokens: 2000,
         });
-
-        const promptTokens = Number(response.usage?.input_tokens ?? 0);
-        const completionTokens = Number(response.usage?.output_tokens ?? 0);
-        const totalTokens = Number(response.usage?.total_tokens ?? promptTokens + completionTokens);
-
-        const content = response.output_text ?? "";
-        const parsed = sanitizeAnalyzedReceipt(JSON.parse(extractJson(content)) as ReceiptData);
-
-        await logAnalyzeUsage(
-          {
-            provider: OPENAI_RECEIPT_PROVIDER,
-            model: OPENAI_RECEIPT_MODEL,
-            inputTokens: Number.isFinite(promptTokens) ? promptTokens : 0,
-            outputTokens: Number.isFinite(completionTokens) ? completionTokens : 0,
-            totalTokens: Number.isFinite(totalTokens) ? totalTokens : 0,
-          },
-          { storeName: parsed.store_name, userId: params.userId ?? null }
-        );
-
-        return parsed;
       } catch (error) {
         const status =
           typeof error === "object" &&
@@ -390,6 +412,20 @@ async function analyzeWithOpenAI(params: {
           status,
         });
       }
+
+      const promptTokens = Number(response.usage?.input_tokens ?? 0);
+      const completionTokens = Number(response.usage?.output_tokens ?? 0);
+      const totalTokens = Number(response.usage?.total_tokens ?? promptTokens + completionTokens);
+
+      return parseAndLogAnalyzedReceipt({
+        rawText: response.output_text ?? "",
+        provider: OPENAI_RECEIPT_PROVIDER,
+        model: OPENAI_RECEIPT_MODEL,
+        inputTokens: promptTokens,
+        outputTokens: completionTokens,
+        totalTokens,
+        userId: params.userId,
+      });
     },
     { provider: OPENAI_RECEIPT_PROVIDER }
   );
@@ -456,24 +492,30 @@ async function analyzeWithGemini(params: {
       const completionTokens = Number(geminiData.usageMetadata?.candidatesTokenCount ?? 0);
       const totalTokens = Number(geminiData.usageMetadata?.totalTokenCount ?? promptTokens + completionTokens);
 
-      const text = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const parsed = sanitizeAnalyzedReceipt(JSON.parse(extractJson(text)) as ReceiptData);
-
-      await logAnalyzeUsage(
-        {
-          provider: GEMINI_RECEIPT_PROVIDER,
-          model: GEMINI_RECEIPT_MODEL,
-          inputTokens: Number.isFinite(promptTokens) ? promptTokens : 0,
-          outputTokens: Number.isFinite(completionTokens) ? completionTokens : 0,
-          totalTokens: Number.isFinite(totalTokens) ? totalTokens : 0,
-        },
-        { storeName: parsed.store_name, userId: params.userId ?? null }
-      );
-
-      return parsed;
+      return parseAndLogAnalyzedReceipt({
+        rawText: geminiData.candidates?.[0]?.content?.parts?.[0]?.text || "",
+        provider: GEMINI_RECEIPT_PROVIDER,
+        model: GEMINI_RECEIPT_MODEL,
+        inputTokens: promptTokens,
+        outputTokens: completionTokens,
+        totalTokens,
+        userId: params.userId,
+      });
     },
     { provider: GEMINI_RECEIPT_PROVIDER }
   );
+}
+
+function normalizeAnalyzeError(error: unknown): never {
+  if (isAnalyzeProviderError(error) && error.status === 429) {
+    throw new AnalyzeProviderError(buildAnalyzeUnavailableMessage(error.retryAfterSeconds), {
+      provider: error.provider,
+      status: 429,
+      retryAfterSeconds: error.retryAfterSeconds,
+    });
+  }
+
+  throw error;
 }
 
 export async function analyzeReceiptImageDataUrl(
@@ -502,136 +544,29 @@ export async function analyzeReceiptImageDataUrl(
         userId: options?.userId ?? null,
       });
     } catch (error) {
-      if (
-        !googleKey ||
-        !isAnalyzeProviderError(error) ||
-        (!isRetryableAnalyzeStatus(error.status) && !isAnalyzeAuthStatus(error.status))
-      ) {
-        throw error;
+      const canFallbackToGemini =
+        Boolean(googleKey) &&
+        isAnalyzeProviderError(error) &&
+        (isRetryableAnalyzeStatus(error.status) || isAnalyzeAuthStatus(error.status));
+
+      if (!canFallbackToGemini) {
+        normalizeAnalyzeError(error);
       }
     }
   }
 
+  if (!googleKey) {
+    throw new Error("No API key configured. Please set OPENAI_API_KEY or GOOGLE_API_KEY.");
+  }
+
   try {
     return await analyzeWithGemini({
-      apiKey: googleKey!,
+      apiKey: googleKey,
       mimeType,
       base64Data,
       userId: options?.userId ?? null,
     });
   } catch (error) {
-    if (isAnalyzeProviderError(error) && error.status === 429) {
-      throw new AnalyzeProviderError(buildAnalyzeUnavailableMessage(error.retryAfterSeconds), {
-        provider: error.provider,
-        status: 429,
-        retryAfterSeconds: error.retryAfterSeconds,
-      });
-    }
-
-    throw error;
+    normalizeAnalyzeError(error);
   }
-
-  if (openaiKey && false) {
-    const openai = new OpenAI({ apiKey: openaiKey });
-    const response = await openai.chat.completions.create({
-      model: OPENAI_RECEIPT_MODEL,
-      messages: [
-        { role: "system", content: EFFECTIVE_SYSTEM_PROMPT },
-        {
-          role: "user",
-          content: [
-            { type: "text", text: "Проанализируй этот чек и извлеки данные:" },
-            {
-              type: "image_url",
-              image_url: { url: `data:${mimeType};base64,${base64Data}` },
-            },
-          ],
-        },
-      ],
-      max_tokens: 2000,
-    });
-
-    const promptTokens = Number(response.usage?.prompt_tokens ?? 0);
-    const completionTokens = Number(response.usage?.completion_tokens ?? 0);
-    const totalTokens =
-      Number(response.usage?.total_tokens ?? promptTokens + completionTokens);
-
-    const content = response.choices[0]?.message?.content ?? "";
-    const parsed = sanitizeAnalyzedReceipt(JSON.parse(extractJson(content)) as ReceiptData);
-
-    await logAnalyzeUsage({
-      provider: OPENAI_RECEIPT_PROVIDER,
-      model: OPENAI_RECEIPT_MODEL,
-      inputTokens: Number.isFinite(promptTokens) ? promptTokens : 0,
-      outputTokens: Number.isFinite(completionTokens) ? completionTokens : 0,
-      totalTokens: Number.isFinite(totalTokens) ? totalTokens : 0,
-    }, { storeName: parsed.store_name, userId: options?.userId ?? null });
-
-    return parsed;
-  }
-
-  const geminiResponse = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_RECEIPT_MODEL}:generateContent?key=${googleKey}`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              { text: `${EFFECTIVE_SYSTEM_PROMPT}\n\nПроанализируй этот чек и извлеки данные:` },
-              {
-                inline_data: {
-                  mime_type: mimeType,
-                  data: base64Data,
-                },
-              },
-            ],
-          },
-        ],
-      }),
-    }
-  );
-
-  if (!geminiResponse.ok) {
-    let message = "Gemini API error";
-    try {
-      const error = (await geminiResponse.json()) as { error?: { message?: string } };
-      message = error.error?.message || message;
-    } catch {
-      const text = await geminiResponse.text();
-      if (text) message = text;
-    }
-    throw new Error(message);
-  }
-
-  const geminiData = (await geminiResponse.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    usageMetadata?: {
-      promptTokenCount?: number;
-      candidatesTokenCount?: number;
-      totalTokenCount?: number;
-    };
-  };
-
-  const promptTokens = Number(geminiData.usageMetadata?.promptTokenCount ?? 0);
-  const completionTokens = Number(geminiData.usageMetadata?.candidatesTokenCount ?? 0);
-  const totalTokens = Number(geminiData.usageMetadata?.totalTokenCount ?? promptTokens + completionTokens);
-
-  const text = geminiData.candidates?.[0]?.content?.parts?.[0]?.text || "";
-  const parsed = sanitizeAnalyzedReceipt(JSON.parse(extractJson(text)) as ReceiptData);
-
-  await logAnalyzeUsage({
-    provider: GEMINI_RECEIPT_PROVIDER,
-    model: GEMINI_RECEIPT_MODEL,
-    inputTokens: Number.isFinite(promptTokens) ? promptTokens : 0,
-    outputTokens: Number.isFinite(completionTokens) ? completionTokens : 0,
-    totalTokens: Number.isFinite(totalTokens) ? totalTokens : 0,
-  }, { storeName: parsed.store_name, userId: options?.userId ?? null });
-
-  return parsed;
 }
-
-
-
-

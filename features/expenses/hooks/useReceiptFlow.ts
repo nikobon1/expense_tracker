@@ -2,22 +2,38 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_CATEGORY } from "@/features/expenses/constants";
+import { optimizeImageForUpload } from "@/features/expenses/image-upload";
+import type { AlertState, ReceiptData, ReceiptItem } from "@/features/expenses/types";
+import { formatAmountForInput, parseFlexibleAmount } from "@/lib/amount";
 import { analyzeReceipt, saveReceipt } from "@/lib/api";
 import { DEFAULT_CURRENCY, normalizeCurrencyCode } from "@/lib/currency";
-import { formatAmountForInput, parseFlexibleAmount } from "@/lib/amount";
 import { getReceiptDateWarning } from "@/lib/receipt-date-warning";
-import type { AlertState, ReceiptData, ReceiptItem } from "@/features/expenses/types";
 
-const MAX_UPLOAD_DIMENSION = 1600;
-const MAX_ANALYZE_PAYLOAD_CHARS = 3_500_000;
+type ScanDraftState = {
+  uploadedImage: string | null;
+  receiptData: ReceiptData | null;
+  editedItems: ReceiptItem[];
+  storeName: string;
+  purchaseDate: string;
+  purchaseDateManual: string;
+};
 
-function formatManualDate(isoDate: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
-  if (!match) return isoDate;
-  return `${match[3]}/${match[2]}/${match[1]}`;
-}
+type ManualEntryState = {
+  storeName: string;
+  purchaseDate: string;
+  total: string;
+};
 
-function formatHumanDate(isoDate: string): string {
+const INITIAL_SCAN_DRAFT: ScanDraftState = {
+  uploadedImage: null,
+  receiptData: null,
+  editedItems: [],
+  storeName: "",
+  purchaseDate: "",
+  purchaseDateManual: "",
+};
+
+function formatDdMmYyyy(isoDate: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
   if (!match) return isoDate;
   return `${match[3]}/${match[2]}/${match[1]}`;
@@ -55,68 +71,18 @@ function parseManualDate(value: string): string | null {
   return null;
 }
 
-function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => resolve(String(e.target?.result ?? ""));
-    reader.onerror = () => reject(new Error("Не удалось прочитать файл"));
-    reader.readAsDataURL(file);
-  });
-}
-
-function loadImage(dataUrl: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("Не удалось загрузить изображение"));
-    img.src = dataUrl;
-  });
-}
-
-async function optimizeImageForUpload(file: File): Promise<string> {
-  const original = await readFileAsDataUrl(file);
-  const image = await loadImage(original);
-
-  let width = image.naturalWidth || image.width;
-  let height = image.naturalHeight || image.height;
-
-  const maxSide = Math.max(width, height);
-  if (maxSide > MAX_UPLOAD_DIMENSION) {
-    const ratio = MAX_UPLOAD_DIMENSION / maxSide;
-    width = Math.max(1, Math.round(width * ratio));
-    height = Math.max(1, Math.round(height * ratio));
-  }
-
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    throw new Error("Не удалось подготовить изображение");
-  }
-
-  ctx.drawImage(image, 0, 0, width, height);
-
-  let quality = 0.9;
-  let dataUrl = canvas.toDataURL("image/jpeg", quality);
-
-  while (dataUrl.length > MAX_ANALYZE_PAYLOAD_CHARS && quality > 0.45) {
-    quality -= 0.1;
-    dataUrl = canvas.toDataURL("image/jpeg", quality);
-  }
-
-  if (dataUrl.length > MAX_ANALYZE_PAYLOAD_CHARS) {
-    throw new Error("Фото слишком большое. Обрежьте изображение чека или сделайте фото ближе.");
-  }
-
-  return dataUrl;
-}
-
 function getLocalTodayIso(): string {
   const now = new Date();
   const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
   return local.toISOString().slice(0, 10);
+}
+
+function createInitialManualEntry(): ManualEntryState {
+  return {
+    storeName: "",
+    purchaseDate: getLocalTodayIso(),
+    total: "",
+  };
 }
 
 function notifyExpensesChanged() {
@@ -156,26 +122,25 @@ type UseReceiptFlowOptions = {
 };
 
 export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, options?: UseReceiptFlowOptions) {
-  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [scanDraft, setScanDraft] = useState<ScanDraftState>(INITIAL_SCAN_DRAFT);
+  const [manualEntry, setManualEntry] = useState<ManualEntryState>(createInitialManualEntry);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [receiptData, setReceiptData] = useState<ReceiptData | null>(null);
-  const [editedItems, setEditedItems] = useState<ReceiptItem[]>([]);
-  const [storeName, setStoreName] = useState("");
-  const [purchaseDate, setPurchaseDate] = useState("");
-  const [purchaseDateManual, setPurchaseDateManual] = useState("");
-  const [manualStoreName, setManualStoreName] = useState("");
-  const [manualPurchaseDate, setManualPurchaseDate] = useState(getLocalTodayIso);
-  const [manualTotal, setManualTotal] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [alert, setAlert] = useState<AlertState | null>(null);
 
+  const onSaved = options?.onSaved;
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const purchaseDateWarningText = useMemo(() => getDateWarningText(purchaseDate), [purchaseDate]);
+
+  const purchaseDateWarningText = useMemo(
+    () => getDateWarningText(scanDraft.purchaseDate),
+    [scanDraft.purchaseDate]
+  );
+
   const purchaseDatePreviewText = useMemo(() => {
-    const parsed = parseManualDate(purchaseDateManual);
+    const parsed = parseManualDate(scanDraft.purchaseDateManual);
     if (!parsed) return null;
-    return `Сохранится как: ${formatHumanDate(parsed)}`;
-  }, [purchaseDateManual]);
+    return `Сохранится как: ${formatDdMmYyyy(parsed)}`;
+  }, [scanDraft.purchaseDateManual]);
 
   useEffect(() => {
     if (!alert) return;
@@ -186,12 +151,10 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
   const handleFile = useCallback(async (file: File) => {
     try {
       const optimizedImage = await optimizeImageForUpload(file);
-      setUploadedImage(optimizedImage);
-      setReceiptData(null);
-      setEditedItems([]);
-      setStoreName("");
-      setPurchaseDate("");
-      setPurchaseDateManual("");
+      setScanDraft({
+        ...INITIAL_SCAN_DRAFT,
+        uploadedImage: optimizedImage,
+      });
       setAlert(null);
     } catch (error) {
       setAlert({
@@ -206,27 +169,30 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
       e.preventDefault();
       const file = e.dataTransfer.files[0];
       if (file && file.type.startsWith("image/")) {
-        handleFile(file);
+        void handleFile(file);
       }
     },
     [handleFile]
   );
 
   const handleAnalyzeReceipt = useCallback(async () => {
-    if (!uploadedImage) return;
+    if (!scanDraft.uploadedImage) return;
 
     setIsAnalyzing(true);
     try {
-      const data = await analyzeReceipt(uploadedImage);
+      const data = await analyzeReceipt(scanDraft.uploadedImage);
       const normalizedData: ReceiptData = {
         ...data,
         currency: normalizeCurrencyCode(defaultCurrency),
       };
-      setReceiptData(normalizedData);
-      setEditedItems(normalizedData.items);
-      setStoreName(normalizedData.store_name);
-      setPurchaseDate(normalizedData.purchase_date);
-      setPurchaseDateManual(formatManualDate(normalizedData.purchase_date));
+      setScanDraft((prev) => ({
+        ...prev,
+        receiptData: normalizedData,
+        editedItems: normalizedData.items,
+        storeName: normalizedData.store_name,
+        purchaseDate: normalizedData.purchase_date,
+        purchaseDateManual: formatDdMmYyyy(normalizedData.purchase_date),
+      }));
       setAlert({ type: "success", message: 'Чек распознан. Проверьте дату и нажмите "Сохранить в базу".' });
     } catch (error) {
       setAlert({
@@ -236,25 +202,45 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
     } finally {
       setIsAnalyzing(false);
     }
-  }, [defaultCurrency, uploadedImage]);
+  }, [defaultCurrency, scanDraft.uploadedImage]);
+
+  const setStoreName = useCallback((value: string) => {
+    setScanDraft((prev) => ({ ...prev, storeName: value }));
+  }, []);
 
   const handlePurchaseDateChange = useCallback((value: string) => {
-    setPurchaseDate(value);
-    setPurchaseDateManual(formatManualDate(value));
+    setScanDraft((prev) => ({
+      ...prev,
+      purchaseDate: value,
+      purchaseDateManual: formatDdMmYyyy(value),
+    }));
   }, []);
 
   const handlePurchaseDateManualChange = useCallback((value: string) => {
-    setPurchaseDateManual(value);
     const parsed = parseManualDate(value);
-    if (parsed) {
-      setPurchaseDate(parsed);
-    }
+    setScanDraft((prev) => ({
+      ...prev,
+      purchaseDateManual: value,
+      purchaseDate: parsed ?? prev.purchaseDate,
+    }));
+  }, []);
+
+  const setManualStoreName = useCallback((value: string) => {
+    setManualEntry((prev) => ({ ...prev, storeName: value }));
+  }, []);
+
+  const setManualPurchaseDate = useCallback((value: string) => {
+    setManualEntry((prev) => ({ ...prev, purchaseDate: value }));
+  }, []);
+
+  const setManualTotal = useCallback((value: string) => {
+    setManualEntry((prev) => ({ ...prev, total: value }));
   }, []);
 
   const handleSaveReceipt = useCallback(async () => {
-    if (editedItems.length === 0) return;
+    if (scanDraft.editedItems.length === 0) return;
 
-    const warning = getReceiptDateWarning(purchaseDate, getDateWarningThresholdDays());
+    const warning = getReceiptDateWarning(scanDraft.purchaseDate, getDateWarningThresholdDays());
     if (warning?.shouldWarn && typeof window !== "undefined") {
       const directionText = warning.direction === "past" ? "раньше" : "позже";
       const confirmed = window.confirm(
@@ -263,44 +249,43 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
       if (!confirmed) return;
     }
 
+    const currency = normalizeCurrencyCode(defaultCurrency);
     setIsSaving(true);
     try {
       await saveReceipt({
-        store_name: storeName,
-        purchase_date: purchaseDate,
-        items: editedItems,
-        currency: normalizeCurrencyCode(defaultCurrency),
+        store_name: scanDraft.storeName,
+        purchase_date: scanDraft.purchaseDate,
+        items: scanDraft.editedItems,
+        currency,
       });
 
       setAlert({ type: "success", message: "Чек сохранен в базу данных" });
-      setReceiptData(null);
-      setEditedItems([]);
-      setUploadedImage(null);
-      setStoreName("");
-      setPurchaseDate("");
-      setPurchaseDateManual("");
+      setScanDraft(INITIAL_SCAN_DRAFT);
       notifyExpensesChanged();
-      options?.onSaved?.({
-        purchaseDate,
-        currency: normalizeCurrencyCode(defaultCurrency),
+      onSaved?.({
+        purchaseDate: scanDraft.purchaseDate,
+        currency,
       });
-    } catch {
-      setAlert({ type: "error", message: "Ошибка сохранения в БД" });
+    } catch (error) {
+      setAlert({
+        type: "error",
+        message: error instanceof Error && error.message ? error.message : "Ошибка сохранения в БД",
+      });
     } finally {
       setIsSaving(false);
     }
-  }, [defaultCurrency, editedItems, options, purchaseDate, storeName]);
+  }, [defaultCurrency, onSaved, scanDraft.editedItems, scanDraft.purchaseDate, scanDraft.storeName]);
 
   const handleManualSave = useCallback(async () => {
-    const normalizedStoreName = manualStoreName.trim();
-    const totalAmount = parseFlexibleAmount(manualTotal);
+    const normalizedStoreName = manualEntry.storeName.trim();
+    const totalAmount = parseFlexibleAmount(manualEntry.total);
 
     if (!normalizedStoreName) {
       setAlert({ type: "error", message: "Укажите магазин перед сохранением." });
       return;
     }
 
-    if (!manualPurchaseDate) {
+    if (!manualEntry.purchaseDate) {
       setAlert({ type: "error", message: "Выберите дату покупки." });
       return;
     }
@@ -313,12 +298,15 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
       return;
     }
 
+    const currency = normalizeCurrencyCode(defaultCurrency);
+    const savedPurchaseDate = manualEntry.purchaseDate;
+
     setIsSaving(true);
     try {
       await saveReceipt({
         store_name: normalizedStoreName,
-        purchase_date: manualPurchaseDate,
-        currency: normalizeCurrencyCode(defaultCurrency),
+        purchase_date: savedPurchaseDate,
+        currency,
         items: [
           {
             name: "Покупка без чека",
@@ -329,66 +317,65 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
       });
 
       setAlert({ type: "success", message: "Покупка без чека сохранена." });
-      setManualStoreName("");
-      setManualPurchaseDate(getLocalTodayIso());
-      setManualTotal("");
+      setManualEntry(createInitialManualEntry());
       notifyExpensesChanged();
-      options?.onSaved?.({
-        purchaseDate: manualPurchaseDate,
-        currency: normalizeCurrencyCode(defaultCurrency),
+      onSaved?.({
+        purchaseDate: savedPurchaseDate,
+        currency,
       });
-    } catch {
-      setAlert({ type: "error", message: "Не удалось сохранить покупку." });
+    } catch (error) {
+      setAlert({
+        type: "error",
+        message: error instanceof Error && error.message ? error.message : "Не удалось сохранить покупку.",
+      });
     } finally {
       setIsSaving(false);
     }
-  }, [defaultCurrency, manualPurchaseDate, manualStoreName, manualTotal, options]);
+  }, [defaultCurrency, manualEntry.purchaseDate, manualEntry.storeName, manualEntry.total, onSaved]);
 
   const normalizeManualTotal = useCallback(() => {
-    const parsed = parseFlexibleAmount(manualTotal);
+    const parsed = parseFlexibleAmount(manualEntry.total);
     if (parsed === null) return;
-    setManualTotal(formatAmountForInput(parsed));
-  }, [manualTotal]);
+    setManualEntry((prev) => ({ ...prev, total: formatAmountForInput(parsed) }));
+  }, [manualEntry.total]);
 
   const updateItem = useCallback((index: number, field: keyof ReceiptItem, value: string | number) => {
-    setEditedItems((prevItems) => {
-      const next = [...prevItems];
-      next[index] = { ...next[index], [field]: value };
-      return next;
+    setScanDraft((prev) => {
+      const nextItems = [...prev.editedItems];
+      nextItems[index] = { ...nextItems[index], [field]: value };
+      return { ...prev, editedItems: nextItems };
     });
   }, []);
 
   const deleteItem = useCallback((index: number) => {
-    setEditedItems((prevItems) => prevItems.filter((_, i) => i !== index));
+    setScanDraft((prev) => ({
+      ...prev,
+      editedItems: prev.editedItems.filter((_, i) => i !== index),
+    }));
   }, []);
 
   const resetScanner = useCallback(() => {
-    setUploadedImage(null);
-    setReceiptData(null);
-    setEditedItems([]);
-    setStoreName("");
-    setPurchaseDate("");
-    setPurchaseDateManual("");
+    setScanDraft(INITIAL_SCAN_DRAFT);
   }, []);
 
   const currentTotal = useMemo(
-    () => editedItems.reduce((sum, item) => sum + Number(item.price), 0),
-    [editedItems]
+    () => scanDraft.editedItems.reduce((sum, item) => sum + Number(item.price), 0),
+    [scanDraft.editedItems]
   );
 
   return {
-    uploadedImage,
+    uploadedImage: scanDraft.uploadedImage,
     isAnalyzing,
-    receiptData,
-    editedItems,
-    storeName,
-    purchaseDate,
-    purchaseDateManual,
+    receiptData: scanDraft.receiptData,
+    editedItems: scanDraft.editedItems,
+    storeName: scanDraft.storeName,
+    purchaseDate: scanDraft.purchaseDate,
+    purchaseDateManual: scanDraft.purchaseDateManual,
     purchaseDateWarningText,
     purchaseDatePreviewText,
-    manualStoreName,
-    manualPurchaseDate,
-    manualTotal,
+    manualStoreName: manualEntry.storeName,
+    manualPurchaseDate: manualEntry.purchaseDate,
+    manualTotal: manualEntry.total,
     isSaving,
     alert,
     fileInputRef,
@@ -410,4 +397,3 @@ export function useReceiptFlow(defaultCurrency: string = DEFAULT_CURRENCY, optio
     currentTotal,
   };
 }
-
